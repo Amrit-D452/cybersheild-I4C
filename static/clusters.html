@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint clusters — CyberShield</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="background:#7f1d1d;color:#fff;text-align:center;padding:8px 16px;font-size:13px;line-height:1.4;">
+      ⚠ <strong>DEMO ONLY</strong> — complaints filed here are NOT routed to police.
+      For real complaints, file at <a href="https://cybercrime.gov.in" style="color:#fff;text-decoration:underline;">cybercrime.gov.in</a> or call <a href="tel:1930" style="color:#fff;text-decoration:underline;"><strong>1930</strong></a>.
+    </div>
+    <div class="helpline-bar" id="helplineBar">
+        <div class="container helpline-inner">
+            <span class="helpline-label">Helplines:</span>
+            <a href="tel:1930" class="helpline-link">📞 <strong>1930</strong></a>
+            <a href="tel:112" class="helpline-link">🚨 <strong>112</strong></a>
+            <a href="tel:1098" class="helpline-link">🛡 <strong>1098</strong></a>
+            <a href="tel:181" class="helpline-link">♀ <strong>181</strong></a>
+        </div>
+    </div>
+    <div class="bg-grid"></div>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo"><div><h1 class="logo-text">Complaint clusters</h1><span class="logo-sub">Grouped by similarity</span></div></div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Report</a>
+                <a href="/awareness" class="nav-link">Awareness</a>
+                <a href="/clusters" class="nav-link active">Clusters</a>
+                <a href="/lookup" class="nav-link">Track</a>
+            </nav>
+            <div class="header-actions"><a class="btn-secondary btn-tiny" href="/">← Back</a></div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title">Patterns of <span class="gradient-text">recurring fraud.</span></h2>
+                <p class="hero-desc">
+                    When many victims describe similar incidents, it's almost always the same operator running the same playbook.
+                    Clusters reveal those patterns — useful for officers tracking gangs, and for the public seeing what's actively in circulation.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="panel" style="margin-bottom:20px;">
+                    <div class="panel-header"><h3 class="panel-title">How to read this page</h3></div>
+                    <div style="padding:0 4px;color:var(--text-secondary);font-size:13px;line-height:1.6;">
+                        <p style="margin-bottom:10px;">A <strong>cluster</strong> is a set of complaints that describe nearly the same incident in different words. When the same scam shows up under 10 victims' words, it's almost always the same gang running the same script.</p>
+                        <ul style="padding-left:18px;margin-bottom:10px;">
+                            <li><strong>Size</strong> — number of victims in the cluster.</li>
+                            <li><strong>Avg similarity</strong> — how closely the complaints match. 100% means identical phrasing; 30%+ means same incident pattern.</li>
+                            <li><strong>Common keywords</strong> — the words that link them. These are the scam's signature (e.g. "AnyDesk", "KYC", "lottery winner").</li>
+                            <li><strong>Geographic spread</strong> — where complaints come from. Single-state clusters often mean a local gang; multi-state means a nationwide operation.</li>
+                            <li><strong>Active period</strong> — when the first and latest report came in. A still-active cluster is a live threat.</li>
+                        </ul>
+                        <p>Officers can use clusters to investigate gangs collectively instead of one complaint at a time, which dramatically improves recovery odds.</p>
+                    </div>
+                </div>
+
+                <div class="cluster-meta" id="clusterMeta">Loading clusters…</div>
+                <div class="cluster-filter" id="clusterFilter"></div>
+                <div id="clusterContent"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+const $ = id => document.getElementById(id);
+const esc = s => (s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+
+let _all = null;
+let _filter = null;
+
+async function loadClusters() {
+    try {
+        const r = await fetch('/api/clusters');
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error || 'failed');
+        _all = d;
+        render();
+    } catch (e) {
+        $('clusterContent').innerHTML = `<p style="color:#f87171;">${esc(e.message)}</p>`;
+    }
+}
+
+function render() {
+    if (!_all) return;
+    const cats = _all.categories || [];
+    const totalGroupedCases = cats.reduce((s, c) => s + c.grouped_cases, 0);
+    $('clusterMeta').innerHTML = `
+        <strong>${_all.total_clusters}</strong> active clusters · <strong>${totalGroupedCases}</strong> grouped complaints
+        · refreshed ${esc(new Date(_all.rebuilt_at + 'Z').toLocaleString())}
+    `;
+
+    const filterHtml = `
+        <button class="aw-filter-chip ${_filter === null ? 'active' : ''}" data-cat="">All categories</button>
+        ${cats.map(c => `<button class="aw-filter-chip ${_filter === c.category ? 'active' : ''}" data-cat="${esc(c.category)}">${esc(c.category)} (${c.clusters.length})</button>`).join('')}
+    `;
+    $('clusterFilter').innerHTML = filterHtml;
+    document.querySelectorAll('.aw-filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-cat');
+            _filter = v || null;
+            render();
+        });
+    });
+
+    const visibleCats = _filter ? cats.filter(c => c.category === _filter) : cats;
+    if (!visibleCats.length) {
+        $('clusterContent').innerHTML = '<p style="color:var(--text-muted);">No clusters yet. As more complaints are filed, patterns will emerge here.</p>';
+        return;
+    }
+
+    $('clusterContent').innerHTML = visibleCats.map(cat => `
+        <div class="cluster-cat-block">
+            <h3 class="cluster-cat-title">${esc(cat.category)}<span class="cluster-cat-sub">${cat.clusters.length} cluster${cat.clusters.length === 1 ? '' : 's'} · ${cat.grouped_cases} grouped · ${cat.total_cases_in_category} total in category</span></h3>
+            <div class="cluster-list">
+                ${cat.clusters.map((cl, i) => {
+                    const earliest = cl.earliest_created_at ? new Date(cl.earliest_created_at + 'Z') : null;
+                    const latest = cl.latest_created_at ? new Date(cl.latest_created_at + 'Z') : null;
+                    const period = (earliest && latest) ? `${earliest.toLocaleDateString()} → ${latest.toLocaleDateString()}` : '';
+                    const kwHtml = (cl.common_keywords || []).map(k => `<span class="cluster-keyword">${esc(k)}</span>`).join('');
+                    const geoHtml = (cl.geographic_spread || []).map(g => `<span class="cluster-geo">${esc(g.state)} ×${g.count}</span>`).join('') || '<span class="cluster-geo cluster-geo-unknown">location not specified</span>';
+                    return `
+                    <div class="cluster-card">
+                        <div class="cluster-card-head">
+                            <span class="cluster-num">#${i + 1}</span>
+                            <span class="cluster-size">${cl.size} similar complaint${cl.size === 1 ? '' : 's'}</span>
+                            <span class="cluster-sim">${(cl.avg_similarity * 100).toFixed(0)}% avg similarity</span>
+                            <span class="cluster-rep">rep: ${esc(cl.representative_case_id)}</span>
+                        </div>
+                        <p class="cluster-snippet">"${esc(cl.representative_snippet)}"</p>
+                        ${kwHtml ? `<div class="cluster-tag-row"><span class="cluster-tag-label">Scam signature:</span>${kwHtml}</div>` : ''}
+                        <div class="cluster-tag-row"><span class="cluster-tag-label">Geography:</span>${geoHtml}</div>
+                        ${period ? `<div class="cluster-tag-row"><span class="cluster-tag-label">Active:</span><span class="cluster-period">${esc(period)}</span></div>` : ''}
+                        <details class="cluster-members-details">
+                            <summary>All ${cl.size} case IDs</summary>
+                            <div class="cluster-members">
+                                ${cl.member_case_ids.map(id => `<a href="/lookup?id=${esc(id)}" class="cluster-member">${esc(id)}</a>`).join('')}
+                            </div>
+                        </details>
+                    </div>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+loadClusters();
+    </script>
+</body>
+</html>

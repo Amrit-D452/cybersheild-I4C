@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Awareness — CyberShield</title>
+    <meta name="description" content="Understand how cybercriminals think, the warning signs, and how to protect yourself from 18 categories of cybercrime.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="background:#7f1d1d;color:#fff;text-align:center;padding:8px 16px;font-size:13px;line-height:1.4;">
+      ⚠ <strong>DEMO ONLY</strong> — complaints filed here are NOT routed to police.
+      For real complaints, file at <a href="https://cybercrime.gov.in" style="color:#fff;text-decoration:underline;">cybercrime.gov.in</a> or call <a href="tel:1930" style="color:#fff;text-decoration:underline;"><strong>1930</strong></a>.
+    </div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L28 8V16C28 22.627 22.627 28 16 28C9.373 28 4 22.627 4 16V8L16 2Z" stroke="url(#logo-grad)" stroke-width="2" fill="none"/>
+                        <path d="M12 16L15 19L21 13" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs><linearGradient id="logo-grad" x1="4" y1="2" x2="28" y2="28"><stop offset="0%" stop-color="#ff2d2d"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div><h1 class="logo-text">Cyber Awareness</h1><span class="logo-sub">Know the threat, beat the threat</span></div>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Report</a>
+                <a href="/lookup" class="nav-link">Track</a>
+                <a href="/awareness" class="nav-link active">Awareness</a>
+            </nav>
+            <div class="header-actions">
+                <a class="btn-secondary btn-tiny" href="/">← Back to triage</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title">Know how they think.<br><span class="gradient-text">Then they can't reach you.</span></h2>
+                <p class="hero-desc">
+                    Cybercrime is rarely random — attackers target predictable human reactions, not technical weaknesses.
+                    Learn the patterns once, and your gut will catch the next attempt automatically.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="aw-mindset" id="mindsetBlock"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Universal <span class="gradient-text">protections</span></h2>
+                <p class="section-desc">Do these for every account, every device. They block most attacks before they start.</p>
+                <div class="aw-protections-grid" id="protectionsGrid"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">30-second <span class="gradient-text">self-check</span></h2>
+                <p class="section-desc">Ask yourself these five questions on any unexpected message, call, or email.</p>
+                <div class="aw-selfcheck" id="selfCheckBlock"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Phrases <span class="gradient-text">scammers use</span></h2>
+                <p class="section-desc">If you hear these almost word-for-word, the call is a scam. Hang up and call the official number on your card/letter.</p>
+                <div class="aw-phrases" id="phrasesBlock"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Glossary — <span class="gradient-text">know the terms</span></h2>
+                <p class="section-desc">Understanding these takes away the attacker's main weapon: confusion.</p>
+                <div class="aw-glossary" id="glossaryBlock"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Trusted <span class="gradient-text">resources</span></h2>
+                <p class="section-desc">Bookmark these. To verify if something is real, start here.</p>
+                <div class="aw-resources" id="resourcesBlock"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Crime-by-crime <span class="gradient-text">playbook</span></h2>
+                <p class="section-desc">Tap a category to expand: what it is, how criminals operate, the red flags, and what to do.</p>
+
+                <div class="aw-filter-bar" id="awFilterBar"></div>
+
+                <div class="aw-cards" id="awCards"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container" style="max-width:880px;">
+                <div class="panel">
+                    <div class="panel-header"><h3 class="panel-title">Still unsure if it's a scam?</h3></div>
+                    <p class="feedback-intro">Describe what happened on the triage page — CyberShield will tell you which category it likely falls under, what laws apply, and what to do next.</p>
+                    <div style="display:flex;gap:8px;margin-top:14px;">
+                        <a class="btn-primary" href="/" style="width:auto;padding:10px 22px;">Report an incident</a>
+                        <a class="btn-secondary" href="/lookup">Track an existing case</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>CyberShield — a small tool to help victims of cybercrime.</p>
+            <p class="footer-sub">Awareness content is informational, not legal advice. For emergencies call 112; for cybercrime helpline call 1930; for child safety call 1098.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+const $ = id => document.getElementById(id);
+const esc = s => (s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+
+async function loadAwareness() {
+    const res = await fetch('/api/awareness');
+    const data = await res.json();
+    if (!data.success) return;
+    renderMindset(data.content.attacker_mindset);
+    renderProtections(data.content.universal_protections);
+    renderSelfCheck(data.content.self_check);
+    renderPhrases(data.content.scammer_phrases);
+    renderGlossary(data.content.glossary);
+    renderResources(data.content.trusted_resources);
+    renderCategories(data.content.categories);
+}
+
+function renderSelfCheck(s) {
+    if (!s) return;
+    $('selfCheckBlock').innerHTML = `
+        <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">${esc(s.intro)}</p>
+        <ol class="aw-selfcheck-list">${(s.questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+        <p style="margin-top:14px;color:var(--red-300);font-size:13px;"><strong>Two or more 'yes' answers → walk away.</strong></p>
+    `;
+}
+
+function renderPhrases(p) {
+    if (!p) return;
+    $('phrasesBlock').innerHTML = `
+        <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">${esc(p.intro)}</p>
+        <div class="aw-phrases-grid">
+            ${(p.phrases || []).map(ph => `
+                <div class="aw-phrase-card">
+                    <p class="aw-phrase-line">"${esc(ph.line)}"</p>
+                    <p class="aw-phrase-reality"><strong>→</strong> ${esc(ph.reality)}</p>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderGlossary(g) {
+    if (!g) return;
+    $('glossaryBlock').innerHTML = `
+        <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">${esc(g.intro)}</p>
+        <div class="aw-glossary-grid">
+            ${(g.items || []).map(it => `
+                <div class="aw-glossary-card">
+                    <h4>${esc(it.term)}</h4>
+                    <p>${esc(it.def)}</p>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderResources(r) {
+    if (!r) return;
+    $('resourcesBlock').innerHTML = `
+        <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">${esc(r.intro)}</p>
+        <div class="aw-resources-list">
+            ${(r.items || []).map(it => `
+                <a href="${esc(it.url)}" target="_blank" rel="noopener" class="aw-resource">
+                    <div class="aw-resource-name">${esc(it.name)}</div>
+                    <div class="aw-resource-what">${esc(it.what)}</div>
+                </a>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderMindset(m) {
+    const tacticsHtml = m.tactics.map(t => `
+        <div class="aw-tactic">
+            <div class="aw-tactic-icon">${esc(t.icon)}</div>
+            <div>
+                <h4>${esc(t.name)}</h4>
+                <p>${esc(t.description)}</p>
+                <ul class="aw-examples">${t.examples.map(e => `<li>${esc(e)}</li>`).join('')}</ul>
+            </div>
+        </div>
+    `).join('');
+    const victimHtml = `
+        <div class="aw-victim-block">
+            <h4>${esc(m.victim_profile.title)}</h4>
+            <p>${esc(m.victim_profile.intro)}</p>
+            <ul>${m.victim_profile.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        </div>
+    `;
+    $('mindsetBlock').innerHTML = `
+        <div class="aw-mindset-head">
+            <h3>${esc(m.title)}</h3>
+            <p>${esc(m.intro)}</p>
+        </div>
+        <div class="aw-tactics">${tacticsHtml}</div>
+        ${victimHtml}
+    `;
+}
+
+function renderProtections(p) {
+    $('protectionsGrid').innerHTML = p.items.map(it => `
+        <div class="aw-protect-card">
+            <div class="aw-protect-icon">${esc(it.icon)}</div>
+            <h4>${esc(it.title)}</h4>
+            <p>${esc(it.text)}</p>
+        </div>
+    `).join('');
+}
+
+function renderCategories(cats) {
+    const filterHtml = `
+        <button class="aw-filter-chip active" data-filter="all">All</button>
+        ${cats.map(c => `<button class="aw-filter-chip" data-filter="${esc(c.category)}">${esc(c.icon)} ${esc(c.category)}</button>`).join('')}
+    `;
+    $('awFilterBar').innerHTML = filterHtml;
+
+    $('awCards').innerHTML = cats.map((c, i) => `
+        <details class="aw-card" data-cat="${esc(c.category)}" ${i === 0 ? 'open' : ''}>
+            <summary class="aw-card-summary">
+                <span class="aw-card-icon">${esc(c.icon)}</span>
+                <span class="aw-card-title">${esc(c.category)}</span>
+                <span class="aw-card-chevron">▾</span>
+            </summary>
+            <div class="aw-card-body">
+                <div class="aw-section aw-what">
+                    <h5>What it is</h5>
+                    <p>${esc(c.what_is_it)}</p>
+                </div>
+                <div class="aw-section aw-playbook">
+                    <h5>Attacker playbook</h5>
+                    <ul>${c.attacker_playbook.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                </div>
+                <div class="aw-section aw-flags">
+                    <h5>Red flags</h5>
+                    <ul>${c.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                </div>
+                <div class="aw-section aw-protect">
+                    <h5>Protect yourself</h5>
+                    <ul>${c.protect_yourself.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                </div>
+                <div class="aw-section aw-victim">
+                    <h5>If you're a victim</h5>
+                    <ul>${c.if_victim.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                </div>
+            </div>
+        </details>
+    `).join('');
+
+    document.querySelectorAll('.aw-filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.aw-filter-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            const f = chip.getAttribute('data-filter');
+            document.querySelectorAll('.aw-card').forEach(card => {
+                if (f === 'all' || card.getAttribute('data-cat') === f) {
+                    card.style.display = '';
+                    if (f !== 'all') card.open = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+}
+
+loadAwareness();
+    </script>
+</body>
+</html>

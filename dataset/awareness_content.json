@@ -1,0 +1,741 @@
+{
+  "attacker_mindset": {
+    "title": "How criminals identify and exploit victims",
+    "intro": "Cybercrime is rarely random. Attackers target predictable human reactions, not technical weaknesses. Understanding how they think is the single best defense.",
+    "tactics": [
+      {
+        "name": "Urgency",
+        "icon": "⏱",
+        "description": "A countdown, a deadline, a 'last chance' — pressure stops you from thinking. Real institutions almost never demand action within minutes.",
+        "examples": ["'Your account will be blocked in 30 minutes if you don't verify.'", "'Pay within 2 hours or face legal action.'", "'Limited stock — pay now to reserve.'"]
+      },
+      {
+        "name": "Authority",
+        "icon": "👮",
+        "description": "Posing as a bank official, police officer, tax department, CEO, or government agency. The uniform — even a verbal one — bypasses normal skepticism.",
+        "examples": ["'I am calling from CBI/RBI/Income Tax.'", "'This is your bank's fraud department.'", "'Your Aadhaar is being misused — talk to this officer.'"]
+      },
+      {
+        "name": "Fear",
+        "icon": "😨",
+        "description": "Threats of arrest, account closure, social embarrassment, deportation, or harm to family. Fear triggers compliance.",
+        "examples": ["'A parcel in your name contains drugs.'", "'Your photos will be sent to your contacts.'", "'You are under digital arrest.'"]
+      },
+      {
+        "name": "Greed",
+        "icon": "💸",
+        "description": "Promises of guaranteed returns, lottery wins, instant jobs, cheap goods, easy crypto profits. The brain skips checks when reward seems easy.",
+        "examples": ["'Earn ₹50,000/week from home.'", "'You've won ₹25 lakh in a Kaun Banega Crorepati lucky draw.'", "'This crypto is going to 10x in a week.'"]
+      },
+      {
+        "name": "Reciprocity & trust-building",
+        "icon": "🤝",
+        "description": "Small gifts, small profits, friendly chats over days or weeks — building trust before the ask. Romance scams and pig-butchering scams live here.",
+        "examples": ["Days of warm conversation before the investment suggestion.", "A small first cashback to prove the platform is 'real'.", "Sharing fake family stories to feel like a friend."]
+      },
+      {
+        "name": "Social proof",
+        "icon": "👥",
+        "description": "Fake testimonials, screenshots of others' 'profits', large group chats of co-victims who appear to be earning. If everyone is doing it, it must be safe.",
+        "examples": ["Telegram groups with hundreds of plants posting fake wins.", "Photoshopped bank statements.", "Influencer endorsements that are paid promotions."]
+      },
+      {
+        "name": "Curiosity",
+        "icon": "🔗",
+        "description": "Strange links, surprise packages, leaked photos, mysterious notifications. One click installs malware or harvests credentials.",
+        "examples": ["'Look what was posted about you.'", "'Your courier could not be delivered — track here.'", "'Click to see who viewed your profile.'"]
+      },
+      {
+        "name": "Helpfulness exploitation",
+        "icon": "🆘",
+        "description": "Pretending to be in trouble — stranded, hospitalized, unable to log in — and asking for an OTP, money transfer, or remote desktop access from someone trying to help.",
+        "examples": ["'I'm your cousin, I lost my phone, please send me ₹15,000 quickly.'", "'I'm from Microsoft support, your computer is infected, let me connect remotely.'"]
+      }
+    ],
+    "victim_profile": {
+      "title": "Who criminals target",
+      "intro": "Anyone can be a victim, but attackers prefer these patterns:",
+      "points": [
+        "People who recently posted online about a problem (e.g. complaining about a delivery on Twitter — the attacker calls pretending to be customer support).",
+        "Senior citizens, recent immigrants, and people unfamiliar with the language of an institution.",
+        "Job seekers, students looking for scholarships, and people in financial stress.",
+        "People who have been victims before (their numbers get traded in 'sucker lists').",
+        "Anyone in an emotional state — grief, fear, excitement, loneliness — judgment is impaired.",
+        "Small business owners who manage their own finances without IT or legal support."
+      ]
+    }
+  },
+  "universal_protections": {
+    "title": "Universal protections (do these for every account)",
+    "items": [
+      {"icon": "🔐", "title": "Strong unique passwords", "text": "Use a password manager (Bitwarden, 1Password, KeePass). Reusing one password means one breach loses you everything."},
+      {"icon": "📱", "title": "Two-factor authentication (2FA)", "text": "Always enable it. Prefer an authenticator app (Authy, Aegis, Google Authenticator) over SMS — SIM swap attacks bypass SMS 2FA."},
+      {"icon": "🔒", "title": "Lock your Aadhaar biometrics", "text": "Visit uidai.gov.in → Lock/Unlock biometrics. Prevents AePS withdrawals from your linked account."},
+      {"icon": "🚫", "title": "Never share OTPs — ever", "text": "No real bank, no real company, no real government office ever asks for an OTP over phone or chat."},
+      {"icon": "🧭", "title": "Verify before you click", "text": "Hover on links to see the real URL. Type known URLs (sbi.co.in, hdfcbank.com) by hand instead of clicking SMS links."},
+      {"icon": "📞", "title": "Hang up and call back officially", "text": "If anyone calls claiming to be from your bank or government, hang up and call the official number printed on your card / website."},
+      {"icon": "💾", "title": "Keep offline backups", "text": "Ransomware can't ransom what you already have backed up elsewhere. Back up to an external drive that is not always connected."},
+      {"icon": "🛡", "title": "Update software automatically", "text": "Operating system, browser, antivirus, and apps. 90% of malware exploits known bugs that have already been patched."},
+      {"icon": "🪟", "title": "Beware of screen-sharing apps", "text": "AnyDesk, TeamViewer, Quick Support — never install or run these at the request of anyone who called you. Legitimate support does not need to see your screen."},
+      {"icon": "👀", "title": "Audit your social media privacy", "text": "Public posts of your phone, school, family, holiday plans are reconnaissance material for attackers. Lock down profiles."}
+    ]
+  },
+  "glossary": {
+    "title": "Glossary — terms attackers use against you",
+    "intro": "Knowing what these mean takes away the attacker's main weapon: confusion.",
+    "items": [
+      {"term": "OTP (One-Time Password)", "def": "A 6-digit code sent to your phone or email. Used to confirm an action. Sharing it lets someone else complete that action as you. Banks NEVER need your OTP."},
+      {"term": "UPI (Unified Payments Interface)", "def": "India's instant bank-to-bank payment system. A UPI 'collect request' from a stranger that you approve sends money OUT, not in."},
+      {"term": "AePS (Aadhaar-enabled Payment System)", "def": "Withdrawals using your fingerprint + Aadhaar number at certain shops. Can be abused at unscrupulous shops to silently drain your account."},
+      {"term": "KYC (Know Your Customer)", "def": "The process where banks verify your identity. Genuine KYC happens at a branch or via official app — NEVER via an SMS link or random phone call."},
+      {"term": "CVV", "def": "The 3-digit security code on the back of your card. Required for some online payments. NEVER share it with a 'bank caller'."},
+      {"term": "2FA / MFA", "def": "Two-factor or multi-factor authentication — your password PLUS a second proof (OTP, authenticator app, hardware key). Always turn it on."},
+      {"term": "Phishing", "def": "A fake email/SMS/site that imitates a real one to trick you into giving credentials or money."},
+      {"term": "Vishing", "def": "Phishing by voice call. The criminal pretends to be from a bank, the police, or a courier company."},
+      {"term": "Smishing", "def": "Phishing via SMS, usually with a link to a fake site."},
+      {"term": "SIM swap", "def": "An attack where the criminal convinces your telco to port your number to their SIM. Once they have your number, SMS OTPs go to them."},
+      {"term": "Pig butchering", "def": "A long-con romance/investment scam where the criminal builds emotional trust over weeks or months before the financial ask."},
+      {"term": "Wallet drainer", "def": "A malicious crypto dApp that, when 'connected' to your wallet, asks you to sign a transaction that drains all your tokens."},
+      {"term": "Seed phrase", "def": "The 12-24 word backup for a crypto wallet. Anyone who has it owns the wallet. NEVER share it. NEVER type it on a website."},
+      {"term": "Sextortion", "def": "Blackmail using real or fabricated intimate images. Common pattern: friendly chat → video call → screen recording → demands."},
+      {"term": "Doxxing", "def": "Publishing someone's private info (home address, family, employer) to incite harassment."},
+      {"term": "CSAM", "def": "Child Sexual Abuse Material. Possession, distribution, or generation is a serious crime under POCSO Act and IT Act Section 67B."},
+      {"term": "BEC (Business Email Compromise)", "def": "Targeted email fraud against a business — usually impersonating the CEO/CFO to redirect a wire transfer."},
+      {"term": "1930", "def": "India's national cybercrime helpline. Call within the 'golden window' (24 hours) for the best chance of freezing fraudulent transfers."},
+      {"term": "NCRP / cybercrime.gov.in", "def": "The National Cyber Crime Reporting Portal. The official, government-run place to file a cybercrime complaint in India."}
+    ]
+  },
+  "scammer_phrases": {
+    "title": "Phrases scammers actually use — and what to do when you hear them",
+    "intro": "If you hear any of these almost word-for-word, the call is a scam. Hang up and call the official number printed on your card/letter/website.",
+    "phrases": [
+      {"line": "I am calling from the fraud department of your bank.", "reality": "Real bank fraud teams never cold-call you for OTPs or card numbers. Hang up and call the number on the back of your card."},
+      {"line": "Your account will be blocked in 30 minutes.", "reality": "Pure urgency tactic. Banks give days/weeks of notice and don't enforce via phone."},
+      {"line": "Share the OTP to verify your identity.", "reality": "OTPs verify transactions, not identities. Anyone asking for an OTP is asking you to confirm a fraud."},
+      {"line": "Install AnyDesk / TeamViewer / Quick Support so I can help you.", "reality": "Legitimate support never needs your screen. This gives full remote control."},
+      {"line": "Your Aadhaar is being used for illegal activity — you're under digital arrest.", "reality": "'Digital arrest' is not a real thing in Indian law. Hang up. Police never arrest over phone."},
+      {"line": "A parcel in your name was seized at customs containing drugs.", "reality": "Standard 'parcel scam'. Real customs never call you for clearance fees."},
+      {"line": "I'm from CBI / RBI / Narcotics. Don't tell anyone or you'll be arrested.", "reality": "Real agencies don't demand secrecy from victims. Secrecy is how they isolate you."},
+      {"line": "Your refund of ₹X is pending. Click here to claim.", "reality": "If you didn't initiate a refund, there is no refund. The link is a credential harvester."},
+      {"line": "You've won ₹25 lakh in our lucky draw / KBC.", "reality": "Real lotteries don't need a 'processing fee' to release winnings."},
+      {"line": "I love you. Just send me ₹X for the flight/medical/customs to meet you.", "reality": "Romance scam. Real partners don't need money from people they haven't met in person."},
+      {"line": "This crypto/stock will 5x by next week — exclusive group.", "reality": "There are no guaranteed returns. 'Exclusive group' means engineered FOMO."},
+      {"line": "Pay this small fee first to unlock your bigger payout.", "reality": "Advance-fee fraud. The payout never comes — there's always another fee."},
+      {"line": "Just sign this transaction to verify your wallet.", "reality": "Crypto wallet drainer. Read every contract before signing; revoke approvals on revoke.cash."}
+    ]
+  },
+  "self_check": {
+    "title": "30-second self-check before you act",
+    "intro": "Ask yourself these five questions on any unexpected message/call/email. If you answer 'yes' to more than one, walk away.",
+    "questions": [
+      "Did this contact me first, out of nowhere?",
+      "Is it pressuring me to act in minutes or hours?",
+      "Does it want money, OTPs, card details, or remote access to my device?",
+      "Does it use authority/fear (bank, police, customs, tax) or greed (lottery, refund, easy job)?",
+      "If I look up the official number/website myself and call them, does this 'situation' even exist?"
+    ]
+  },
+  "trusted_resources": {
+    "title": "Trusted resources",
+    "intro": "Bookmark these. If you ever need to verify whether something is real, start here.",
+    "items": [
+      {"name": "cybercrime.gov.in", "url": "https://cybercrime.gov.in", "what": "The official National Cyber Crime Reporting Portal. File complaints here."},
+      {"name": "1930 helpline", "url": "tel:1930", "what": "National cybercrime helpline. Call immediately for financial fraud — within 24 hours improves recovery dramatically."},
+      {"name": "CHILDLINE 1098", "url": "tel:1098", "what": "Child safety / online exploitation of minors. Operates 24×7."},
+      {"name": "Women's Helpline 181", "url": "tel:181", "what": "Women's helpline for any abuse including online."},
+      {"name": "CERT-In", "url": "https://cert-in.org.in", "what": "Government's computer emergency response team. Report cyber incidents (mandatory within 6 hours for organisations)."},
+      {"name": "RBI Sachet portal", "url": "https://sachet.rbi.org.in", "what": "Report unauthorised lenders, fake loan apps, and unregulated financial entities."},
+      {"name": "TRAI 1909", "url": "tel:1909", "what": "Forward spam SMS to 1909 (or to your operator's spam-reporting number)."},
+      {"name": "haveibeenpwned.com", "url": "https://haveibeenpwned.com", "what": "Check if your email or phone has appeared in known data breaches."},
+      {"name": "report.cybertip.org (NCMEC)", "url": "https://report.cybertip.org", "what": "International CyberTipline for child sexual abuse material — handles cross-border CSAM reports."},
+      {"name": "Vandrevala Foundation 1860-2662-345", "url": "tel:18602662345", "what": "Free mental-health helpline if you're in distress after a cybercrime."},
+      {"name": "iCall 9152987821", "url": "tel:9152987821", "what": "Counselling for victims of online abuse, harassment, sextortion."}
+    ]
+  },
+  "categories": [
+    {
+      "category": "Online Financial Fraud",
+      "icon": "💰",
+      "what_is_it": "Any fraud involving online money movement — UPI, cards, e-wallets, banking, investments, or fake refunds. The single largest category of cybercrime in India.",
+      "attacker_playbook": [
+        "Calls you pretending to be from your bank, claims account is blocked, asks for OTP, card number, or to install AnyDesk.",
+        "Sends SMS with a fake KYC link or refund link leading to a cloned bank page.",
+        "Sends a UPI 'collect request' that looks like a payment incoming — you approve and money goes out.",
+        "Sends QR code on OLX/Marketplace claiming you need to scan to *receive* money — every QR scan only sends, never receives.",
+        "Sets up fake loan apps that approve quickly but demand a 'processing fee' upfront before disappearing."
+      ],
+      "red_flags": [
+        "Anyone asking for an OTP, CVV, full card number, or screen-sharing access.",
+        "Urgency: 'your account will be frozen in 1 hour.'",
+        "QR codes from strangers, even for receiving money.",
+        "Loan offers without paperwork that ask for advance fees.",
+        "Refund flows that need your card details re-entered."
+      ],
+      "protect_yourself": [
+        "Never share OTP/CVV. Banks never ask.",
+        "Use UPI only with payee names you can read — don't blindly approve collect requests.",
+        "Set per-day UPI limits (₹10,000–₹25,000 is plenty for most people).",
+        "Enable transaction alerts and check them daily.",
+        "Use a separate low-balance account for online shopping; sweep funds in only as needed."
+      ],
+      "if_victim": [
+        "Within minutes: call your bank's fraud line and ask to freeze the account.",
+        "Call 1930 (National Cyber Crime Helpline) — they can attempt freezes on payee accounts within the golden window.",
+        "Report on cybercrime.gov.in.",
+        "Preserve all SMS, screenshots, transaction IDs.",
+        "File an FIR at the nearest police station."
+      ]
+    },
+    {
+      "category": "Phishing / Vishing",
+      "icon": "🎣",
+      "what_is_it": "Deceptive communication via email (phishing), SMS (smishing), voice call (vishing), or QR (quishing) designed to steal credentials, OTPs, or money.",
+      "attacker_playbook": [
+        "Email mimicking your bank/Income Tax/Postal Service with 'verify now' button.",
+        "Cloned login pages on lookalike domains (sbi.gov.bank-secure.in instead of sbi.co.in).",
+        "Call center boiler rooms where dozens of operators run the same script.",
+        "AI-cloned voice of a relative asking for emergency money.",
+        "Spear-phishing: targeted email referencing your real workplace, boss's name, or recent project."
+      ],
+      "red_flags": [
+        "Sender address that's close-but-not-quite (support@hdfc-bank-online.com).",
+        "Generic greeting ('Dear customer') when the real bank knows your name.",
+        "Grammar/spelling errors in an official-looking message.",
+        "Pressure to act now.",
+        "Hover-preview URL doesn't match the visible text."
+      ],
+      "protect_yourself": [
+        "Type bank URLs by hand. Never click links in SMS/email.",
+        "Use a password manager — it won't auto-fill on phishing domains, which is your warning.",
+        "Forward suspicious SMS to 1909 (TRAI), suspicious emails to report.phishing@cert-in.org.in.",
+        "Enable 'verified sender' / DMARC indicators in your email client.",
+        "Be extra suspicious of any call/SMS within minutes of you posting a complaint about a brand online."
+      ],
+      "if_victim": [
+        "Change every password that uses the leaked one. Start with email, then banking.",
+        "Revoke active sessions in account settings.",
+        "Call your bank, freeze cards, request new ones.",
+        "Report on cybercrime.gov.in and to CERT-In."
+      ]
+    },
+    {
+      "category": "Identity Theft",
+      "icon": "🪪",
+      "what_is_it": "Misuse of your personal documents (Aadhaar, PAN, voter ID, driver's licence) to impersonate you — opening accounts, taking loans, filing fake tax returns, or running shell companies.",
+      "attacker_playbook": [
+        "Buys leaked KYC bundles on dark-web markets.",
+        "Photographs unattended ID copies at copy shops, hotel reception, mobile shops.",
+        "AePS (Aadhaar-enabled Payment System) withdrawals via fingerprint clones at unscrupulous kirana shops.",
+        "Files fake income tax returns to claim refunds in your name.",
+        "Opens shell companies on your PAN to launder money."
+      ],
+      "red_flags": [
+        "Income tax notices for transactions you never made.",
+        "Loans on your credit report that you didn't take.",
+        "OTPs for account creation you didn't request.",
+        "Calls from banks/companies you never registered with.",
+        "Unexplained dip in CIBIL score."
+      ],
+      "protect_yourself": [
+        "Lock Aadhaar biometrics at uidai.gov.in unless actively needed.",
+        "Use Masked Aadhaar (last 4 digits only) wherever possible.",
+        "Mark all photocopies with date + purpose ('For SBI account opening — June 2026').",
+        "Check your credit report (CIBIL/Experian) every 3 months. Free annually by law.",
+        "Never share scanned KYC over WhatsApp/email without watermarks."
+      ],
+      "if_victim": [
+        "Lock Aadhaar biometrics immediately.",
+        "Raise a dispute with CIBIL on any fraudulent loan/account.",
+        "Report on cybercrime.gov.in and file an FIR.",
+        "Contact each bank/company in writing and demand account closure.",
+        "Inform Income Tax via the e-filing portal grievance section."
+      ]
+    },
+    {
+      "category": "Hacking / Unauthorized Access",
+      "icon": "🔓",
+      "what_is_it": "Someone gains access to your account, device, network, or website without permission. Includes account takeover, email hijack, website defacement, network intrusion.",
+      "attacker_playbook": [
+        "Credential stuffing — tries leaked passwords from other breaches on your accounts.",
+        "Phishes the password and bypasses 2FA via SIM swap or session hijacking.",
+        "Exploits unpatched software on a public-facing server.",
+        "Plants malware via a trojanized 'cracked' app or pirated game.",
+        "Insider threat: employee or contractor abuses their access."
+      ],
+      "red_flags": [
+        "Login alerts from a city/device you don't recognize.",
+        "Password reset emails you didn't request.",
+        "Recovery email or phone number changed without your action.",
+        "Browser bookmarks, extensions, or saved logins you don't remember.",
+        "Sudden slowness, fan noise, or strange processes on your device."
+      ],
+      "protect_yourself": [
+        "Authenticator-app 2FA on every important account.",
+        "Unique passwords per site (password manager).",
+        "Check haveibeenpwned.com for your email/phone every few months.",
+        "Patch your OS, browser, and apps automatically.",
+        "Don't install pirated software, browser extensions you don't recognize, or unknown APKs."
+      ],
+      "if_victim": [
+        "Disconnect the device from the internet.",
+        "From a different device, change passwords for email first, then everything else.",
+        "Revoke all active sessions and 'sign out everywhere'.",
+        "Run a full antivirus scan (Malwarebytes + your OS's built-in).",
+        "Preserve logs; report to CERT-In and on cybercrime.gov.in."
+      ]
+    },
+    {
+      "category": "Ransomware / Malware",
+      "icon": "🦠",
+      "what_is_it": "Malicious software that encrypts your files (ransomware), spies on you (spyware), or hijacks your device (botnet/RAT). Ransomware demands payment, usually in Bitcoin, for the decryption key.",
+      "attacker_playbook": [
+        "Malicious email attachment (resume.docm, invoice.pdf.exe).",
+        "Drive-by download from a compromised website.",
+        "Pirated software/games bundled with the payload.",
+        "Exploits an unpatched RDP or VPN to enter the network.",
+        "Once in, they spread laterally, exfiltrate data, then encrypt + threaten to leak."
+      ],
+      "red_flags": [
+        "Files getting renamed with strange extensions (.locked, .crypt, .pay).",
+        "Sudden ransom note on the desktop or as a wallpaper.",
+        "Antivirus disabled or uninstalled without your knowledge.",
+        "Unknown processes using lots of CPU or disk.",
+        "Login attempts from unknown IPs in server logs."
+      ],
+      "protect_yourself": [
+        "Offline / immutable backups (3-2-1 rule: 3 copies, 2 media, 1 offsite).",
+        "Patch OS, RDP, VPN, and server software promptly.",
+        "Email filtering + macro blocking on Office docs.",
+        "Disable RDP exposure to the internet — put it behind VPN or zero-trust.",
+        "Run least-privilege accounts; admins should not browse the web on admin accounts."
+      ],
+      "if_victim": [
+        "Do NOT pay the ransom. Payment funds future attacks, and decryption isn't guaranteed.",
+        "Disconnect infected systems from the network immediately.",
+        "Preserve forensic evidence — don't wipe right away.",
+        "Check nomoreransom.org for free decryptors.",
+        "Engage incident response, report to CERT-In within 6 hours, and file at cybercrime.gov.in."
+      ]
+    },
+    {
+      "category": "Cyberbullying / Harassment",
+      "icon": "😔",
+      "what_is_it": "Online harassment, stalking, threats, defamation, doxxing, or non-consensual intimate imagery (revenge porn, sextortion). Disproportionately affects women, minors, and LGBTQ+ individuals.",
+      "attacker_playbook": [
+        "Creates multiple fake accounts to harass after blocking.",
+        "Doxxes — publishes home address, school, family details.",
+        "Morphs photos using deepfake tools.",
+        "Threatens to share intimate images extracted via blackmail or hacked accounts.",
+        "Coordinated harassment campaigns across platforms."
+      ],
+      "red_flags": [
+        "Pattern of contact from new accounts after blocking the original.",
+        "Threats escalating from messages to phone calls to in-person attempts.",
+        "Strangers showing up at your school/workplace.",
+        "Demand for nude photos in exchange for not 'leaking' something."
+      ],
+      "protect_yourself": [
+        "Lock down social media privacy — friends only, no public posts of school/family.",
+        "Don't share intimate content even with trusted partners.",
+        "Don't accept friend requests from strangers, even mutuals-of-mutuals.",
+        "Reverse-image-search your profile photo periodically.",
+        "Tell at least one trusted person what is happening — secrecy helps the abuser."
+      ],
+      "if_victim": [
+        "Screenshot everything — including profiles, before they get deleted.",
+        "Report and block on every platform.",
+        "Don't engage or threaten back — it gives them ammunition.",
+        "File on cybercrime.gov.in.",
+        "Call iCall (9152987821) or Vandrevala Foundation (1860-2662-345) for counseling.",
+        "For sextortion of minors: call CHILDLINE 1098 immediately and do not pay the demand."
+      ]
+    },
+    {
+      "category": "Cryptocurrency Crime",
+      "icon": "🪙",
+      "what_is_it": "Crypto-themed fraud — fake exchanges, rug pulls, pig-butchering investment scams, wallet drainers, mining scams, crypto romance scams. India sees particularly high volumes via Telegram and WhatsApp groups.",
+      "attacker_playbook": [
+        "Telegram group with hundreds of plants posting fake daily profits, admin sends 'tips' that pay tiny amounts at first.",
+        "'Pig butchering' — a months-long relationship turning into an investment pitch.",
+        "Fake exchange that shows your balance growing on screen but blocks withdrawals demanding 'tax'.",
+        "Wallet drainer dApps that ask you to 'verify' your wallet and you sign a token-approval transaction that empties it.",
+        "Fake support agents on Twitter who DM after you post a withdrawal complaint and ask for your seed phrase to 'help'."
+      ],
+      "red_flags": [
+        "Anyone asking for your seed phrase / private key — ever, for any reason.",
+        "Guaranteed returns in crypto. There are no guaranteed returns.",
+        "Withdrawal requests pending 'until you pay tax/fee/clearance'.",
+        "Telegram/WhatsApp groups with rapid daily 'win' posts.",
+        "DMs from anyone you didn't initiate contact with."
+      ],
+      "protect_yourself": [
+        "Self-custody (hardware wallet) for any meaningful amount.",
+        "Never share seed phrases. Write them on paper, never digital.",
+        "Use only well-known exchanges (Binance, Coinbase, WazirX, CoinDCX) and only on their typed-by-hand URLs.",
+        "Verify smart contracts on Etherscan/BscScan before signing approval transactions.",
+        "Treat all 'investment opportunities' from groups as scams by default."
+      ],
+      "if_victim": [
+        "Stop sending more money immediately — sunk cost fallacy is the scammer's friend.",
+        "Preserve wallet addresses, transaction hashes, chat logs.",
+        "Report to cybercrime.gov.in and to FIU-IND.",
+        "Notify the exchange to flag the receiving address.",
+        "Consider engaging a chain-analysis firm if loss is significant."
+      ]
+    },
+    {
+      "category": "Online Job Fraud",
+      "icon": "💼",
+      "what_is_it": "Fake job offers, work-from-home task scams, fraudulent overseas placements, and recruitment-fee fraud. Often targets fresh graduates, homemakers, and migrant workers.",
+      "attacker_playbook": [
+        "Sends offer letter on letterhead copied from a real company.",
+        "Asks for 'registration fee', 'training material fee', 'security deposit', 'background check fee'.",
+        "Work-from-home 'task' scams: do small tasks for tiny pay, then deposit money to 'unlock' bigger tasks — the deposits vanish.",
+        "Overseas job scam: collects visa/processing fee, victim arrives to find no job and passport confiscated (trafficking risk).",
+        "Crypto trading 'job' that's really laundering money through your account (you become an unwitting mule)."
+      ],
+      "red_flags": [
+        "Any job that asks you to pay money up front. Real employers pay you.",
+        "Salary too good for the qualifications required.",
+        "Interview only on WhatsApp / Telegram, never video.",
+        "Pressure to accept and pay within hours.",
+        "Job involves moving money through your account."
+      ],
+      "protect_yourself": [
+        "Verify the company on LinkedIn, MCA portal, registered office address.",
+        "Call the company's official HR number (not the one given by the recruiter).",
+        "Check the offer letter's domain — does the email come from the company's real domain?",
+        "Talk to current employees on LinkedIn before accepting overseas roles.",
+        "Never use your bank account to receive and forward money 'on behalf of' an employer."
+      ],
+      "if_victim": [
+        "Stop all payments and communication immediately.",
+        "Report the recruiter on the job portal (Naukri/LinkedIn/Indeed).",
+        "File on cybercrime.gov.in and call 1930.",
+        "Save the offer letter, payment receipts, WhatsApp chats as evidence.",
+        "Warn others by posting reviews on Glassdoor / portal."
+      ]
+    },
+    {
+      "category": "Business Email Compromise (BEC)",
+      "icon": "📧",
+      "what_is_it": "Targeted email fraud against businesses — CEO impersonation, vendor invoice manipulation, payroll diversion, lawyer impersonation, wire transfer fraud. Average loss per incident is among the highest of any cybercrime.",
+      "attacker_playbook": [
+        "Compromises CEO/CFO email via phishing, then watches conversations silently for weeks.",
+        "Registers lookalike domain (cornpany.com vs company.com) to send 'from' the CEO.",
+        "Intercepts vendor invoice email thread and modifies bank account at the bottom.",
+        "Times the request when the executive is travelling / in a meeting / unreachable.",
+        "Uses urgency + authority + 'confidentiality' to bypass normal approval workflows."
+      ],
+      "red_flags": [
+        "Wire transfer request that breaks normal process ('do it directly, skip Finance').",
+        "Sender domain off by one letter.",
+        "Reply-to address different from From address.",
+        "Request for unusual urgency or secrecy.",
+        "Change of payment account on a recurring vendor invoice."
+      ],
+      "protect_yourself": [
+        "Out-of-band verification: any wire over a threshold requires a phone call to a known number.",
+        "DMARC, SPF, DKIM on your email domain — and reject unauthenticated email.",
+        "Train finance teams on BEC patterns. Run quarterly drills.",
+        "Dual approval for vendor bank account changes.",
+        "Email-level warnings on first-time external senders."
+      ],
+      "if_victim": [
+        "Call your bank within minutes to attempt fund recall.",
+        "Preserve full email headers and SMTP logs.",
+        "Report to CERT-In within 6 hours (mandatory for incidents of this scale).",
+        "Engage a DFIR firm for forensics; the compromise is often still active.",
+        "Notify all clients and vendors that the email was compromised."
+      ]
+    },
+    {
+      "category": "Matrimonial Fraud",
+      "icon": "💍",
+      "what_is_it": "Fraud through marriage portals: fake NRI grooms, dowry extortion, ghosting after engagement, identity fabrication, false document fraud. Often a long-con preying on family pressure to marry.",
+      "attacker_playbook": [
+        "Creates polished NRI profile with stolen photos and impressive job claims.",
+        "Builds 2-6 month rapport over video calls (using deepfake/voice-changer if needed).",
+        "Sends 'gift parcel from abroad' that gets stuck in 'customs' — demands clearance fee.",
+        "After roka/engagement, demands additional dowry citing family emergency.",
+        "Identity fabrication: shows fake Aadhaar/PAN, fake employer letters, fake bank statements."
+      ],
+      "red_flags": [
+        "Always too busy for in-person meetings.",
+        "Sudden emergencies needing money during the courtship.",
+        "Reluctance to introduce family or arrange a face-to-face.",
+        "Profile photos that reverse-image-search to other people.",
+        "Inconsistencies in job, location, or background details across conversations."
+      ],
+      "protect_yourself": [
+        "Use the portal's verified-profile filter; even then, verify independently.",
+        "Run a background check through a licensed agency before any commitment.",
+        "Verify employment, address, and education through official channels.",
+        "Never send money during courtship — no real partner should ask.",
+        "Meet in person (with a family member nearby) before any financial or ceremonial commitment."
+      ],
+      "if_victim": [
+        "Preserve all chats, photos, video call recordings, call logs.",
+        "Report the profile to the matrimonial site for investigation and takedown.",
+        "File on cybercrime.gov.in and FIR locally.",
+        "If post-marriage harassment/dowry: approach Women's Cell, Mahila Thana, or NCW.",
+        "Talk to a family counselor — this is emotional fraud as much as financial."
+      ]
+    },
+    {
+      "category": "Child Safety / CSAM Reporting",
+      "icon": "🛡️",
+      "what_is_it": "Online grooming of minors, sextortion of children, distribution of child sexual abuse material (CSAM), and exploitation rings on social/messaging apps and games. Treated as the most serious cybercrime category globally.",
+      "attacker_playbook": [
+        "Befriends minors on gaming chats, Discord, Instagram — moves to private DM.",
+        "Pretends to be a peer ('I'm 14 too').",
+        "Coaxes intimate images and then blackmails the child into more, or into money.",
+        "Operates on private Telegram channels distributing CSAM.",
+        "Targets vulnerable kids — lonely, family conflict, queer kids without support."
+      ],
+      "red_flags": [
+        "Child becomes secretive about online activity.",
+        "New 'older friend' the child won't talk about.",
+        "Sudden mood changes, withdrawal, sleep issues.",
+        "Receiving gifts/money from unknown people.",
+        "Hiding screens when adults enter the room."
+      ],
+      "protect_yourself": [
+        "Have open, non-judgmental conversations about online predators. Make sure the child knows they won't be blamed.",
+        "Use parental controls and screen-time apps for younger kids.",
+        "Teach kids: never share intimate photos with anyone, even 'partners' — once digital, forever shareable.",
+        "Know your child's online friends like you'd know their school friends.",
+        "Make it safe to come to you. The biggest weapon abusers use is shame."
+      ],
+      "if_victim": [
+        "Do NOT engage with the predator or pay. Preserve evidence intact.",
+        "Report immediately on cybercrime.gov.in (priority handling).",
+        "Use NCMEC CyberTipline (report.cybertip.org) for cross-border CSAM.",
+        "Call CHILDLINE 1098 for support and counseling.",
+        "Do NOT download CSAM — take screenshots of profiles/messages only, with timestamps.",
+        "Reassure the child it is not their fault."
+      ]
+    },
+    {
+      "category": "Social Media Crime",
+      "icon": "📱",
+      "what_is_it": "Crimes on/through social platforms — fake profiles, impersonation, defamation, doxxing, organized misinformation, hate campaigns.",
+      "attacker_playbook": [
+        "Clones your profile photo + name, then DMs your friends asking for money.",
+        "Defames you or your business with coordinated negative posts.",
+        "Doxxes you — phone number, address, family — to incite harassment.",
+        "Sets up fake brand pages to run ad scams.",
+        "Coordinated inauthentic behavior — bots amplifying fake narratives."
+      ],
+      "red_flags": [
+        "Friends asking 'did you message me asking for money?'",
+        "Comments/posts you didn't make appearing on your profile.",
+        "Strangers calling you about something 'you' posted.",
+        "Sudden drop in business inquiries with negative reviews appearing simultaneously."
+      ],
+      "protect_yourself": [
+        "Lock down profile visibility — friends only.",
+        "Watermark professional/business photos.",
+        "Verify accounts where possible (LinkedIn, Instagram blue tick).",
+        "Search your name regularly to catch impersonators early.",
+        "Set up Google Alerts for your name + business."
+      ],
+      "if_victim": [
+        "Report the impersonating profile to the platform (Meta, X, LinkedIn have dedicated forms).",
+        "Document every fake profile, post, and comment with screenshots.",
+        "File on cybercrime.gov.in.",
+        "Notify your contacts so they don't get scammed by the clone.",
+        "Consult a lawyer for defamation or large-scale doxxing cases."
+      ]
+    },
+    {
+      "category": "Data Breach",
+      "icon": "📊",
+      "what_is_it": "Unauthorized exposure of personal, corporate, or government data — customer records, employee info, IP, source code, internal documents. Covered by IT Act 43A and the DPDP Act 2023.",
+      "attacker_playbook": [
+        "Exploits misconfigured S3 bucket / unauthenticated API endpoint.",
+        "Steals credentials of a developer, then dumps the database.",
+        "Insider — employee exfiltrates data before leaving.",
+        "Supply-chain — vendor with access gets compromised and data spills through them.",
+        "Sells data on dark-web markets or uses for follow-on phishing of customers."
+      ],
+      "red_flags": [
+        "Unexpected spike in failed login attempts.",
+        "Outbound traffic to unknown destinations.",
+        "Files appearing on paste sites or forums.",
+        "Employees reporting phishing emails referencing internal projects (sign data leaked).",
+        "Journalists asking about leaked records."
+      ],
+      "protect_yourself": [
+        "Encrypt sensitive data at rest and in transit.",
+        "Least-privilege access — devs don't need prod data.",
+        "Audit cloud storage permissions weekly.",
+        "Monitor for exposed credentials (gitleaks, truffleHog).",
+        "Have an incident-response plan tested before you need it."
+      ],
+      "if_victim": [
+        "Notify CERT-In within 6 hours (mandatory under CERT-In directions).",
+        "Engage DFIR — determine scope, persistence, and exfiltration vector.",
+        "Notify affected individuals as required by DPDP Act.",
+        "Rotate all credentials, access keys, certificates.",
+        "Preserve logs for the regulator and law enforcement."
+      ]
+    },
+    {
+      "category": "Online Gambling / Betting",
+      "icon": "🎰",
+      "what_is_it": "Illegal online gambling, fantasy sports fraud, match-fixing, fixed roulette/cards, betting app scams where withdrawals are blocked.",
+      "attacker_playbook": [
+        "Aggressive social-media ads promising big wins.",
+        "Rigged odds — early wins to hook you, then losing streak.",
+        "Blocks withdrawals demanding 'KYC complete' fees.",
+        "Match-fixing tips sold in Telegram groups.",
+        "Uses your account/IP to launder money."
+      ],
+      "red_flags": [
+        "Easy early wins followed by inability to withdraw.",
+        "Withdrawal needs 'gateway fee' / 'GST' paid first.",
+        "App not on Play Store / has been delisted.",
+        "Bonuses with wagering requirements impossible to meet.",
+        "Targeted ads after browsing related content."
+      ],
+      "protect_yourself": [
+        "Avoid all unregulated betting platforms. India's laws vary by state.",
+        "If you're addicted, set deposit limits or self-exclude.",
+        "Recognize the signs of gambling addiction: chasing losses, lying about it, borrowing money.",
+        "Use parental controls on minor's devices to block gambling apps."
+      ],
+      "if_victim": [
+        "Stop all deposits immediately.",
+        "Report the app/website to local police and on cybercrime.gov.in.",
+        "Report to Play Store / App Store for takedown.",
+        "Seek help for addiction — iCall 9152987821, AA helpline.",
+        "File complaint with state's gaming/finance authority."
+      ]
+    },
+    {
+      "category": "Cyber Terrorism",
+      "icon": "⚠️",
+      "what_is_it": "Use of cyber means for terrorist activity — threats against critical infrastructure, radicalization, propaganda, attacks on power/water/finance/transport systems. Section 66F of IT Act.",
+      "attacker_playbook": [
+        "Probes critical infrastructure (power grids, banks, hospitals).",
+        "Defaces government websites with political messaging.",
+        "Online recruitment and radicalization of vulnerable youth.",
+        "Coordinated DDoS during national events.",
+        "Ransomware targeting hospitals, power utilities."
+      ],
+      "red_flags": [
+        "Recruitment messages in private chats glorifying extremism.",
+        "Strangers asking detailed questions about your work at critical infrastructure.",
+        "Threats received against public facilities.",
+        "Coordinated social engineering against employees of utilities."
+      ],
+      "protect_yourself": [
+        "If you work at critical infrastructure: report any suspicious outreach to your security team.",
+        "Parents and teachers: monitor online radicalization patterns in youth.",
+        "Don't engage with or amplify suspicious posts; report them.",
+        "Use only authorized devices for critical work."
+      ],
+      "if_victim": [
+        "Report immediately to NIA / Anti-Terrorism Squad.",
+        "Call emergency services 112 if threat is imminent.",
+        "Report on cybercrime.gov.in marked as urgent.",
+        "Preserve all evidence without tampering.",
+        "Cooperate fully with investigating agencies."
+      ]
+    },
+    {
+      "category": "Online Trafficking",
+      "icon": "🚨",
+      "what_is_it": "Online facilitation of human trafficking, narcotics, arms, wildlife, or exploitation. Telegram channels and Dark Web markets are common venues.",
+      "attacker_playbook": [
+        "Fake job/marriage offers used to lure trafficking victims abroad.",
+        "Telegram channels selling drugs with courier delivery + crypto payment.",
+        "Encrypted-chat-based contraband sales.",
+        "Social-engineering victims into 'modeling' / 'overseas dance' contracts.",
+        "Use of cryptocurrency to obscure the money trail."
+      ],
+      "red_flags": [
+        "Job/marriage offer that requires you to travel quickly and hand over your passport.",
+        "Telegram/Signal channels openly advertising drugs/weapons.",
+        "Unsolicited 'modeling' or 'overseas hostess' opportunities.",
+        "Friends/family who suddenly disappear after travelling for a 'job'."
+      ],
+      "protect_yourself": [
+        "Verify overseas job offers via the Ministry of External Affairs e-Migrate portal.",
+        "Never travel without keeping passport in your own possession.",
+        "Keep a trusted contact informed of your travel plans and itinerary.",
+        "Report any suspicious channels — never engage."
+      ],
+      "if_victim": [
+        "Report immediately to local police and on cybercrime.gov.in (urgent).",
+        "Contact AHTU (Anti Human Trafficking Unit) of your state.",
+        "Childline 1098 for minors; NGO helplines like Shakti Vahini, Bachpan Bachao Andolan.",
+        "Preserve all evidence — chats, links, screenshots.",
+        "Do not engage with suspected traffickers directly."
+      ]
+    },
+    {
+      "category": "Intellectual Property Theft",
+      "icon": "©️",
+      "what_is_it": "Theft and misuse of intellectual property — source-code exfiltration, counterfeit listings, trademark misuse, copyright infringement, trade-secret leakage.",
+      "attacker_playbook": [
+        "Departing employee takes source code, customer lists, designs.",
+        "Counterfeit listings on Amazon/Flipkart of your trademarked product.",
+        "Cloned websites selling fakes with your branding.",
+        "Code published to public GitHub repos by mistake (or maliciously).",
+        "Industrial espionage via planted insider."
+      ],
+      "red_flags": [
+        "Search results showing your product at suspiciously low prices on unknown sites.",
+        "Reviews complaining about quality issues you don't recognize.",
+        "Unusual access patterns to source repos (large clones, off-hours).",
+        "Customers reporting they 'bought from your other store' that doesn't exist."
+      ],
+      "protect_yourself": [
+        "Register trademarks and copyrights early.",
+        "Use code repository monitoring (gitleaks scanning) for credentials and proprietary code.",
+        "Watermark designs and pre-release content.",
+        "NDA all contractors and revoke access promptly on offboarding.",
+        "Monitor marketplaces for counterfeit listings; use brand-protection services."
+      ],
+      "if_victim": [
+        "Issue DMCA / Section 79 takedown notices to platforms.",
+        "Document all infringing URLs with timestamps.",
+        "Engage an IP attorney for cease-and-desist.",
+        "Report on cybercrime.gov.in and to Anti-Piracy Cell.",
+        "File civil suit for damages and injunction if scale warrants."
+      ]
+    },
+    {
+      "category": "Other Cyber Crime",
+      "icon": "🔐",
+      "what_is_it": "SIM swap, DDoS, website defacement, software piracy, email spoofing, and cybercrime not covered by the categories above.",
+      "attacker_playbook": [
+        "SIM swap: social engineers your telco into porting your number to their SIM, then bypasses SMS 2FA.",
+        "DDoS: floods your website with traffic from a botnet, often as extortion.",
+        "Email spoofing: forges sender to look like your boss/bank.",
+        "Defacement: replaces your website's homepage with their message."
+      ],
+      "red_flags": [
+        "Your phone suddenly losing signal and never restoring.",
+        "Receiving 'porting in progress' SMS unexpectedly.",
+        "Website suddenly slow or unreachable.",
+        "Strangely worded emails from internal addresses."
+      ],
+      "protect_yourself": [
+        "Set a SIM lock PIN with your telco; require physical visit + ID for port-out.",
+        "Use authenticator-app 2FA, not SMS, on important accounts.",
+        "DDoS protection at the CDN/edge layer (Cloudflare, AWS Shield).",
+        "Email authentication (SPF, DKIM, DMARC) on your domain."
+      ],
+      "if_victim": [
+        "Call your telco immediately to lock the number / reverse the swap.",
+        "Lock financial accounts that use SMS 2FA.",
+        "Report on cybercrime.gov.in.",
+        "Engage your hosting provider on DDoS / defacement.",
+        "Preserve logs as evidence."
+      ]
+    }
+  ]
+}

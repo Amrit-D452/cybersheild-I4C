@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CyberShield routes Indian cybercrime complaints into the right NCRP/I4C category and lays out the next steps for victims.">
+    <title>CyberShield — Cybercrime Complaint Triage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="background:#7f1d1d;color:#fff;text-align:center;padding:8px 16px;font-size:13px;line-height:1.4;">
+      ⚠ <strong>DEMO ONLY</strong> — complaints filed here are NOT routed to police.
+      For real complaints, file at <a href="https://cybercrime.gov.in" style="color:#fff;text-decoration:underline;">cybercrime.gov.in</a> or call <a href="tel:1930" style="color:#fff;text-decoration:underline;"><strong>1930</strong></a>.
+    </div>
+    <div class="helpline-bar" id="helplineBar">
+        <div class="container helpline-inner">
+            <span class="helpline-label">Helplines:</span>
+            <a href="tel:1930" class="helpline-link">📞 <strong>1930</strong> Cybercrime</a>
+            <a href="tel:112" class="helpline-link">🚨 <strong>112</strong> Emergency</a>
+            <a href="tel:1098" class="helpline-link">🛡 <strong>1098</strong> CHILDLINE</a>
+            <a href="tel:181" class="helpline-link">♀ <strong>181</strong> Women</a>
+            <button class="helpline-close" id="helplineClose" title="Hide for this session">×</button>
+        </div>
+    </div>
+    <div class="bg-grid" id="bgGrid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L28 8V16C28 22.627 22.627 28 16 28C9.373 28 4 22.627 4 16V8L16 2Z" stroke="url(#logo-grad)" stroke-width="2" fill="none"/>
+                        <path d="M12 16L15 19L21 13" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="4" y1="2" x2="28" y2="28">
+                                <stop offset="0%" stop-color="#ff2d2d"/>
+                                <stop offset="100%" stop-color="#7f1d1d"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="logo-text">CyberShield</h1>
+                    <span class="logo-sub">Complaint Triage</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#analyzer" class="nav-link active" data-section="analyzer">Analyzer</a>
+                <a href="#categories" class="nav-link" data-section="categories">Categories</a>
+                <a href="/awareness" class="nav-link">Awareness</a>
+                <a href="/clusters" class="nav-link">Clusters</a>
+                <a href="/lookup" class="nav-link">Track Case</a>
+                <a href="/me" class="nav-link">My Cases</a>
+                <a href="#stats" class="nav-link" data-section="stats">Model Stats</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-icon" id="themeToggle" title="Toggle theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+                <div class="status-badge" id="modelStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">
+                        File it once,
+                        <span class="gradient-text">route it right.</span>
+                    </h2>
+                    <p class="hero-desc">
+                        Paste a cybercrime complaint and CyberShield maps it to the right NCRP/I4C category,
+                        flags the risk level, lists the applicable IPC/IT Act sections, and tells you what to do next.
+                        If we get it wrong, you can correct us — and the verdict updates.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="analyzer">
+            <div class="container">
+                <div class="analyzer-grid">
+                    <div class="panel panel-input">
+                        <div class="panel-header">
+                            <h3 class="panel-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                Complaint Details
+                            </h3>
+                            <div class="panel-header-right">
+                                <button class="btn-icon mic-btn" id="micBtn" title="Speak your complaint" type="button">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                </button>
+                                <div class="lang-picker">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    <select id="languageSelect" class="lang-select" title="Language of your complaint">
+                                        <option value="auto">Auto-detect</option>
+                                    </select>
+                                </div>
+                                <span class="char-count" id="charCount">0 / 10,000</span>
+                            </div>
+                        </div>
+                        <div class="track-picker">
+                            <span class="track-picker-label">Which track applies?</span>
+                            <div class="track-options">
+                                <label class="track-opt">
+                                    <input type="radio" name="track" value="other" checked>
+                                    <span class="track-opt-card">
+                                        <strong>Other cybercrime</strong>
+                                        <small>Financial fraud, hacking, phishing, identity theft, etc.</small>
+                                    </span>
+                                </label>
+                                <label class="track-opt">
+                                    <input type="radio" name="track" value="women_child">
+                                    <span class="track-opt-card track-opt-priority">
+                                        <strong>Women / Child related</strong>
+                                        <small>Sextortion, CSAM, online stalking, revenge porn. Fast-tracked.</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="textarea-wrapper">
+                            <textarea
+                                id="complaintInput"
+                                class="complaint-textarea"
+                                placeholder="What happened? Type it out the way you'd tell a friend — in any language you're comfortable with.&#10;&#10;e.g. (English) Someone called pretending to be from SBI bank…&#10;e.g. (हिन्दी) किसी ने SBI बैंक से होने का दावा करके कॉल किया…&#10;e.g. (தமிழ்) SBI வங்கியில் இருந்து என உரிமை கொண்டாடி யாரோ அழைத்தனர்…"
+                                maxlength="10000"
+                                rows="8"
+                            ></textarea>
+                            <div class="textarea-glow"></div>
+                            <div class="voice-status hidden" id="voiceStatus">
+                                <span class="voice-dot"></span>
+                                <span class="voice-status-text">Listening…</span>
+                                <button class="btn-text" id="voiceStopBtn">Stop</button>
+                            </div>
+                        </div>
+
+                        <div class="incident-time-block">
+                            <label class="incident-time-label" for="incidentTimeInput">
+                                When did the incident happen? <span class="incident-time-required">*</span>
+                            </label>
+                            <input
+                                type="datetime-local"
+                                id="incidentTimeInput"
+                                class="incident-time-input"
+                                required
+                            >
+                            <p class="incident-time-hint">
+                                <strong>Report within 24 hours for the best chance of recovery or mitigation.</strong>
+                                For financial fraud, the 1930 helpline can attempt to freeze fraudulent transfers during this window.
+                            </p>
+                        </div>
+
+                        <details class="intake-block">
+                            <summary class="intake-summary"><span>📍</span> Where did this happen? <span class="intake-optional">(routes to local cyber cell)</span></summary>
+                            <div class="intake-body">
+                                <div class="intake-grid">
+                                    <div class="intake-field">
+                                        <label>State</label>
+                                        <select id="locationState" class="intake-input"><option value="">— Select state —</option></select>
+                                    </div>
+                                    <div class="intake-field">
+                                        <label>District</label>
+                                        <select id="locationDistrict" class="intake-input" disabled><option value="">— Select state first —</option></select>
+                                    </div>
+                                    <div class="intake-field intake-field-full">
+                                        <label>Nearest police station (optional)</label>
+                                        <input type="text" id="locationPS" class="intake-input" placeholder="e.g. Cyber Crime PS, Connaught Place" maxlength="200">
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="intake-block">
+                            <summary class="intake-summary"><span>👤</span> About you <span class="intake-optional">(optional — you can stay anonymous)</span></summary>
+                            <div class="intake-body">
+                                <label class="vf-checkbox-label" style="margin-bottom:10px;">
+                                    <input type="checkbox" id="victimAnon" checked>
+                                    <span>File anonymously (skip personal details)</span>
+                                </label>
+                                <div class="intake-grid" id="victimFields" style="display:none;">
+                                    <div class="intake-field">
+                                        <label>Full name</label>
+                                        <input type="text" id="vName" class="intake-input" maxlength="200">
+                                    </div>
+                                    <div class="intake-field">
+                                        <label>Gender</label>
+                                        <select id="vGender" class="intake-input">
+                                            <option value="">—</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option>
+                                        </select>
+                                    </div>
+                                    <div class="intake-field">
+                                        <label>Date of birth</label>
+                                        <input type="date" id="vDob" class="intake-input">
+                                    </div>
+                                    <div class="intake-field">
+                                        <label>Mobile <span class="intake-optional">(for case lookup)</span></label>
+                                        <input type="tel" id="vMobile" class="intake-input" placeholder="10-digit" pattern="[0-9]{10,13}" maxlength="13">
+                                    </div>
+                                    <div class="intake-field">
+                                        <label>Email</label>
+                                        <input type="email" id="vEmail" class="intake-input" maxlength="200">
+                                    </div>
+                                    <div class="intake-field">
+                                        <label>ID type</label>
+                                        <select id="vIdType" class="intake-input">
+                                            <option value="">—</option><option>Aadhaar (masked)</option><option>PAN</option><option>Passport</option><option>Voter ID</option><option>Driver's licence</option>
+                                        </select>
+                                    </div>
+                                    <div class="intake-field intake-field-full">
+                                        <label>Address</label>
+                                        <textarea id="vAddress" class="intake-input" rows="2" maxlength="500"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="intake-block">
+                            <summary class="intake-summary"><span>🕵</span> About the suspect <span class="intake-optional">(anything you know)</span></summary>
+                            <div class="intake-body">
+                                <div class="intake-grid">
+                                    <div class="intake-field"><label>Name / alias</label><input type="text" id="sName" class="intake-input" maxlength="200"></div>
+                                    <div class="intake-field"><label>Phone</label><input type="tel" id="sPhone" class="intake-input" maxlength="20"></div>
+                                    <div class="intake-field"><label>Email</label><input type="email" id="sEmail" class="intake-input" maxlength="200"></div>
+                                    <div class="intake-field"><label>Account / UPI ID</label><input type="text" id="sAccount" class="intake-input" maxlength="100"></div>
+                                    <div class="intake-field"><label>Social-media handle</label><input type="text" id="sSocial" class="intake-input" placeholder="@handle or profile URL" maxlength="200"></div>
+                                    <div class="intake-field"><label>Website / IP</label><input type="text" id="sIp" class="intake-input" maxlength="200"></div>
+                                    <div class="intake-field intake-field-full"><label>Known address</label><textarea id="sAddress" class="intake-input" rows="2" maxlength="500"></textarea></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="intake-block intake-block-loss">
+                            <summary class="intake-summary"><span>💸</span> Did you lose money? <span class="intake-optional">(approximate)</span></summary>
+                            <div class="intake-body">
+                                <div class="intake-field">
+                                    <label>Approximate loss (₹)</label>
+                                    <input type="number" id="lossAmount" class="intake-input" min="0" step="100" placeholder="e.g. 50000">
+                                </div>
+                            </div>
+                        </details>
+
+                        <div class="upload-zone" id="uploadZone">
+                            <input type="file" id="fileInput" multiple accept="image/*,video/*" class="hidden">
+                            <div class="upload-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            </div>
+                            <p class="upload-text"><strong>Drag & Drop</strong> evidence here or <span class="text-accent" id="browseBtn">browse</span></p>
+                            <p class="upload-subtext">Screenshots and videos accepted (up to 50MB).</p>
+                        </div>
+                        <div class="file-preview-container hidden" id="filePreviewContainer">
+                            <h4 class="preview-title">Attached Evidence</h4>
+                            <div class="file-chips" id="fileChips"></div>
+                        </div>
+
+                        <div class="samples">
+                            <span class="samples-label">Quick examples:</span>
+                            <div class="sample-chips" id="sampleChips">
+                                <button class="chip" data-sample="financial">💰 Financial Fraud</button>
+                                <button class="chip" data-sample="phishing">🎣 Phishing</button>
+                                <button class="chip" data-sample="ransomware">🦠 Ransomware</button>
+                                <button class="chip" data-sample="harassment">😔 Harassment</button>
+                                <button class="chip" data-sample="hacking">🔓 Hacking</button>
+                                <button class="chip" data-sample="identity">🪪 Identity Theft</button>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" id="analyzeBtn" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                            <span>Analyze Complaint</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+
+                    <div class="panel panel-result" id="resultPanel">
+                        <div class="empty-state" id="emptyState">
+                            <div class="empty-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <h3>Tell us what happened</h3>
+                            <p>Type or paste the incident in your own words. We'll figure out where it belongs.</p>
+                        </div>
+
+                        <div class="loading-state hidden" id="loadingState">
+                            <div class="loader">
+                                <div class="loader-ring"></div>
+                                <div class="loader-ring"></div>
+                                <div class="loader-ring"></div>
+                            </div>
+                            <p>Reading the complaint...</p>
+                        </div>
+
+                        <div class="result-state hidden" id="resultState">
+                            <div class="urgency-banner hidden" id="urgencyBanner">
+                                <span class="urgency-banner-icon" id="urgencyBannerIcon">⏱</span>
+                                <div id="urgencyBannerText"></div>
+                            </div>
+
+                            <div class="txn-required hidden" id="txnRequired">
+                                <h4>🏦 Transaction details needed</h4>
+                                <p>This looks like a financial cybercrime. Add transaction details so officers and the bank can attempt to trace and recall the funds.</p>
+                                <div class="intake-grid">
+                                    <div class="intake-field"><label>Transaction ID / UTR</label><input type="text" id="tTxnId" class="intake-input" maxlength="100"></div>
+                                    <div class="intake-field"><label>When (date / time)</label><input type="datetime-local" id="tTxnDate" class="intake-input"></div>
+                                    <div class="intake-field"><label>Amount (₹)*</label><input type="number" id="tAmount" class="intake-input" min="0" step="1" required></div>
+                                    <div class="intake-field"><label>Payment method</label>
+                                        <select id="tMethod" class="intake-input">
+                                            <option value="">—</option><option>UPI</option><option>NEFT</option><option>IMPS</option><option>RTGS</option><option>Credit Card</option><option>Debit Card</option><option>Net Banking</option><option>Wallet</option><option>Cash</option><option>Crypto</option>
+                                        </select>
+                                    </div>
+                                    <div class="intake-field"><label>Your bank</label><input type="text" id="tPayerBank" class="intake-input" maxlength="100"></div>
+                                    <div class="intake-field"><label>Your account (last 4 digits)</label><input type="text" id="tPayerAcc" class="intake-input" maxlength="20"></div>
+                                    <div class="intake-field"><label>Payee bank</label><input type="text" id="tPayeeBank" class="intake-input" maxlength="100"></div>
+                                    <div class="intake-field"><label>Payee account</label><input type="text" id="tPayeeAcc" class="intake-input" maxlength="50"></div>
+                                    <div class="intake-field"><label>Payee UPI ID</label><input type="text" id="tPayeeUpi" class="intake-input" maxlength="100" placeholder="user@bank"></div>
+                                    <div class="intake-field"><label>Merchant / recipient name</label><input type="text" id="tMerchant" class="intake-input" maxlength="200"></div>
+                                    <div class="intake-field intake-field-full"><label>Notes (optional)</label><textarea id="tDesc" class="intake-input" rows="2" maxlength="300"></textarea></div>
+                                </div>
+                                <button class="btn-primary" id="submitTxnBtn" style="width:auto;padding:10px 22px;margin-top:8px;">Submit transaction details</button>
+                                <span class="feedback-hint" id="txnHint"></span>
+                            </div>
+
+                            <div class="case-receipt hidden" id="caseReceipt">
+                                <div>
+                                    <span class="case-receipt-label">Case ID</span>
+                                    <span class="case-receipt-id" id="caseReceiptId">—</span>
+                                </div>
+                                <button class="btn-secondary btn-tiny" id="copyCaseBtn">Copy</button>
+                                <a class="btn-secondary btn-tiny" href="/lookup" target="_blank">Track</a>
+                            </div>
+                            <div class="review-banner hidden" id="reviewBanner">
+                                ⚠ <strong>Needs human review</strong> — the model isn't confident. We've flagged this case for a human officer and pulled similar precedents below.
+                            </div>
+                            <div class="translation-note hidden" id="translationNote"></div>
+                            <div class="result-category" id="resultCategory">
+                                <div class="result-icon" id="resultIcon">💰</div>
+                                <div>
+                                    <span class="result-label">Predicted Category</span>
+                                    <h3 class="result-name" id="resultName">Online Financial Fraud</h3>
+                                </div>
+                            </div>
+
+                            <div class="result-metrics">
+                                <div class="metric-card">
+                                    <span class="metric-label">Confidence</span>
+                                    <div class="confidence-bar-wrapper">
+                                        <div class="confidence-bar" id="confidenceBar"></div>
+                                    </div>
+                                    <span class="metric-value" id="confidenceValue">0%</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="metric-label">Risk Level</span>
+                                    <div class="risk-badge" id="riskBadge">
+                                        <span class="risk-dot"></span>
+                                        <span class="risk-text">Medium</span>
+                                    </div>
+                                    <span class="metric-value metric-small" id="riskScore">Score: 0.0</span>
+                                </div>
+                            </div>
+
+                            <div class="result-section">
+                                <h4 class="result-section-title">Other likely categories</h4>
+                                <div class="predictions-list" id="predictionsList"></div>
+                            </div>
+
+                            <div class="result-section hidden" id="coOccurringSection">
+                                <h4 class="result-section-title">Also matches</h4>
+                                <p class="section-hint">This complaint overlaps with multiple categories. Officers should consider all of these.</p>
+                                <div class="cooccur-tags" id="coOccurringList"></div>
+                            </div>
+
+                            <div class="result-section hidden" id="similarCasesSection">
+                                <h4 class="result-section-title">Similar past cases</h4>
+                                <p class="section-hint">Drawn from previously analyzed complaints + curated NCRP-style exemplars.</p>
+                                <div class="similar-list" id="similarCasesList"></div>
+                            </div>
+
+                            <div class="result-section">
+                                <h4 class="result-section-title">Applicable Legal Sections</h4>
+                                <div class="ipc-tags" id="ipcTags"></div>
+                            </div>
+
+                            <div class="result-section">
+                                <h4 class="result-section-title">What to do next</h4>
+                                <ol class="actions-list" id="actionsList"></ol>
+                            </div>
+
+                            <div id="matchingClusterSlot"></div>
+
+                            <div id="awarenessForResult"></div>
+
+                            <div class="result-section feedback-section" id="feedbackSection">
+                                <h4 class="result-section-title">Doesn't look right? Tell us more.</h4>
+                                <p class="feedback-intro">
+                                    If we put your complaint in the wrong bucket, pick the right one and add anything we missed.
+                                    The confidence bar will redraw once you submit.
+                                </p>
+                                <div class="feedback-controls">
+                                    <label class="feedback-label" for="feedbackCategorySelect">Right category, in your view</label>
+                                    <select id="feedbackCategorySelect" class="feedback-select">
+                                        <option value="">— Keep current / not sure —</option>
+                                    </select>
+
+                                    <label class="feedback-label" for="feedbackText">More context (optional)</label>
+                                    <textarea
+                                        id="feedbackText"
+                                        class="feedback-textarea"
+                                        rows="3"
+                                        maxlength="5000"
+                                        placeholder="e.g. They actually used a fake government website — not a phone call."
+                                    ></textarea>
+
+                                    <div class="feedback-actions">
+                                        <button class="btn-secondary" id="refineBtn">Re-analyze with my feedback</button>
+                                        <span class="feedback-hint" id="feedbackHint"></span>
+                                    </div>
+                                </div>
+
+                                <div class="feedback-result hidden" id="feedbackResult">
+                                    <div class="feedback-verdict" id="feedbackVerdict"></div>
+                                    <div class="feedback-bar-row">
+                                        <div class="confidence-bar-wrapper">
+                                            <div class="confidence-bar" id="refinedBar"></div>
+                                        </div>
+                                        <span class="metric-value" id="refinedConfidenceValue">0%</span>
+                                    </div>
+                                    <p class="feedback-meta" id="feedbackMeta"></p>
+                                </div>
+                            </div>
+
+                            <div class="result-section victim-feedback-section" id="victimFeedbackSection">
+                                <h4 class="result-section-title">How did we do?</h4>
+                                <p class="feedback-intro">
+                                    Your feedback helps us help the next victim better. Takes ~30 seconds.
+                                </p>
+
+                                <div class="vf-controls">
+                                    <div class="vf-row">
+                                        <label class="feedback-label">Overall, how would you rate this experience? <span class="vf-required">*</span></label>
+                                        <div class="vf-stars" id="vfOverallStars" data-name="overall_rating">
+                                            <button type="button" class="vf-star" data-value="1" title="Poor">★</button>
+                                            <button type="button" class="vf-star" data-value="2" title="Fair">★</button>
+                                            <button type="button" class="vf-star" data-value="3" title="Okay">★</button>
+                                            <button type="button" class="vf-star" data-value="4" title="Good">★</button>
+                                            <button type="button" class="vf-star" data-value="5" title="Excellent">★</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="vf-row">
+                                        <label class="feedback-label">Was the predicted category correct?</label>
+                                        <div class="vf-segmented" data-name="category_correct">
+                                            <button type="button" class="vf-seg" data-value="yes">Yes</button>
+                                            <button type="button" class="vf-seg" data-value="no">No</button>
+                                            <button type="button" class="vf-seg" data-value="unsure">Not sure</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="vf-row vf-row-grid">
+                                        <div>
+                                            <label class="feedback-label">How helpful were the recommended actions?</label>
+                                            <div class="vf-stars" data-name="helpfulness">
+                                                <button type="button" class="vf-star" data-value="1">★</button>
+                                                <button type="button" class="vf-star" data-value="2">★</button>
+                                                <button type="button" class="vf-star" data-value="3">★</button>
+                                                <button type="button" class="vf-star" data-value="4">★</button>
+                                                <button type="button" class="vf-star" data-value="5">★</button>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="feedback-label">How clear was the explanation?</label>
+                                            <div class="vf-stars" data-name="clarity">
+                                                <button type="button" class="vf-star" data-value="1">★</button>
+                                                <button type="button" class="vf-star" data-value="2">★</button>
+                                                <button type="button" class="vf-star" data-value="3">★</button>
+                                                <button type="button" class="vf-star" data-value="4">★</button>
+                                                <button type="button" class="vf-star" data-value="5">★</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="vf-row">
+                                        <label class="feedback-label">Would you recommend CyberShield to others?</label>
+                                        <div class="vf-segmented" data-name="would_recommend">
+                                            <button type="button" class="vf-seg" data-value="yes">Yes</button>
+                                            <button type="button" class="vf-seg" data-value="maybe">Maybe</button>
+                                            <button type="button" class="vf-seg" data-value="no">No</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="vf-row">
+                                        <label class="feedback-label" for="vfComments">Anything we missed or got wrong? (optional)</label>
+                                        <textarea
+                                            id="vfComments"
+                                            class="feedback-textarea"
+                                            rows="3"
+                                            maxlength="5000"
+                                            placeholder="What was helpful, what was confusing, what would have made this easier?"
+                                        ></textarea>
+                                    </div>
+
+                                    <div class="vf-row vf-anon-row">
+                                        <label class="vf-checkbox-label">
+                                            <input type="checkbox" id="vfAnonymous" checked>
+                                            <span>Submit anonymously</span>
+                                        </label>
+                                        <div class="vf-contact-wrap hidden" id="vfContactWrap">
+                                            <input
+                                                id="vfContact"
+                                                class="vf-contact-input"
+                                                type="text"
+                                                maxlength="200"
+                                                placeholder="Email or phone (only if you want a follow-up)"
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="feedback-actions">
+                                        <button class="btn-primary vf-submit-btn" id="vfSubmitBtn" disabled>
+                                            <span>Submit Feedback</span>
+                                        </button>
+                                        <span class="feedback-hint" id="vfHint"></span>
+                                    </div>
+                                </div>
+
+                                <div class="vf-thanks hidden" id="vfThanks">
+                                    <div class="vf-thanks-icon">✓</div>
+                                    <div>
+                                        <strong>Thank you.</strong>
+                                        <p>Your feedback has been recorded and will help us improve.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="error-state hidden" id="errorState">
+                            <div class="error-icon">⚠️</div>
+                            <h3>Something went wrong</h3>
+                            <p id="errorMessage">Please try again.</p>
+                            <button class="btn-secondary" id="retryBtn">Retry</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-section" id="historySection">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                Recent Analyses
+                            </h3>
+                            <button class="btn-text" id="clearHistoryBtn">Clear All</button>
+                        </div>
+                        <div class="history-list" id="historyList">
+                            <p class="history-empty">Nothing yet. Submit a complaint above and it'll show up here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section hidden" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Supported <span class="gradient-text">Crime Categories</span></h2>
+                    <p class="section-desc">18 categories aligned with the Indian Cyber Crime Coordination Centre (I4C) classification framework.</p>
+                </div>
+                <div class="categories-grid" id="categoriesGrid"></div>
+            </div>
+        </section>
+
+        <section class="section hidden" id="stats">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Model <span class="gradient-text">Performance</span></h2>
+                    <p class="section-desc">Training metrics and how each model fared.</p>
+                </div>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card stat-card-hero">
+                        <div class="stat-icon">🧠</div>
+                        <div class="stat-content">
+                            <span class="stat-label">Active Model</span>
+                            <span class="stat-value" id="statModelName">Loading...</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-ring" id="statAccuracyRing">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="url(#accuracy-grad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" class="ring-progress"/>
+                                <defs><linearGradient id="accuracy-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff2d2d"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs>
+                            </svg>
+                            <span class="ring-value" id="statAccuracy">—</span>
+                        </div>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-ring" id="statF1Ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="url(#f1-grad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" class="ring-progress"/>
+                                <defs><linearGradient id="f1-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dc2626"/><stop offset="100%" stop-color="#450a0a"/></linearGradient></defs>
+                            </svg>
+                            <span class="ring-value" id="statF1">—</span>
+                        </div>
+                        <span class="stat-label">F1 Score</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-ring" id="statPrecisionRing">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="url(#prec-grad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" class="ring-progress"/>
+                                <defs><linearGradient id="prec-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient></defs>
+                            </svg>
+                            <span class="ring-value" id="statPrecision">—</span>
+                        </div>
+                        <span class="stat-label">Precision</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-big" id="statCategories">18</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-big" id="statSamples">—</span>
+                        <span class="stat-label">Training Samples</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-big" id="statFeatures">—</span>
+                        <span class="stat-label">TF-IDF Features</span>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top: 2rem;">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Model Comparison</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="comparison-table" id="comparisonTable">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Accuracy</th>
+                                    <th>F1 Score</th>
+                                    <th>Precision</th>
+                                    <th>Recall</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>CyberShield — a small tool to triage cybercrime complaints.</p>
+            <p class="footer-sub">Categories follow the Indian Cyber Crime Coordination Centre (I4C) classification.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

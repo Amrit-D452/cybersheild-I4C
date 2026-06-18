@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My cases — CyberShield</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="background:#7f1d1d;color:#fff;text-align:center;padding:8px 16px;font-size:13px;line-height:1.4;">
+      ⚠ <strong>DEMO ONLY</strong> — complaints filed here are NOT routed to police.
+      For real complaints, file at <a href="https://cybercrime.gov.in" style="color:#fff;text-decoration:underline;">cybercrime.gov.in</a> or call <a href="tel:1930" style="color:#fff;text-decoration:underline;"><strong>1930</strong></a>.
+    </div>
+    <div class="helpline-bar" id="helplineBar">
+        <div class="container helpline-inner">
+            <span class="helpline-label">Helplines:</span>
+            <a href="tel:1930" class="helpline-link">📞 <strong>1930</strong> Cybercrime</a>
+            <a href="tel:112" class="helpline-link">🚨 <strong>112</strong></a>
+            <a href="tel:1098" class="helpline-link">🛡 <strong>1098</strong></a>
+            <a href="tel:181" class="helpline-link">♀ <strong>181</strong></a>
+        </div>
+    </div>
+    <div class="bg-grid"></div>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo"><div><h1 class="logo-text">My cases</h1></div></div>
+            <div class="header-actions">
+                <a class="btn-secondary btn-tiny" href="/">← Report</a>
+                <a class="btn-secondary btn-tiny" href="/awareness">Awareness</a>
+                <button class="btn-secondary btn-tiny" id="logoutBtn" style="display:none;">Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="section">
+            <div class="container" style="max-width:760px;">
+                <div class="panel" id="loginPanel">
+                    <div class="panel-header"><h3 class="panel-title">Sign in with your phone</h3></div>
+                    <p class="feedback-intro">We send a 6-digit OTP. We don't store your phone number — only a salted hash.</p>
+                    <div id="step1">
+                        <div class="intake-field"><label>Phone (10-digit)</label><input type="tel" id="loginPhone" class="intake-input" placeholder="9876543210" maxlength="13"></div>
+                        <button class="btn-primary" id="reqOtpBtn" style="margin-top:10px;width:auto;padding:10px 22px;">Send OTP</button>
+                        <span class="feedback-hint" id="loginHint"></span>
+                    </div>
+                    <div id="step2" class="hidden">
+                        <div class="intake-field"><label>OTP</label><input type="text" id="loginOtp" class="intake-input" placeholder="6-digit OTP" maxlength="6" inputmode="numeric"></div>
+                        <div style="display:flex;gap:8px;margin-top:10px;">
+                            <button class="btn-primary" id="verifyOtpBtn" style="width:auto;padding:10px 22px;">Verify</button>
+                            <button class="btn-secondary" id="backStep1Btn" style="width:auto;padding:10px 22px;">Back</button>
+                        </div>
+                        <span class="feedback-hint" id="otpHint"></span>
+                        <div id="devOtpNote" class="hidden" style="margin-top:10px;padding:8px 12px;background:rgba(245,180,0,0.08);border:1px solid rgba(245,180,0,0.3);border-radius:6px;font-size:12px;color:var(--text-muted);"></div>
+                    </div>
+                </div>
+
+                <div class="panel hidden" id="dashPanel" style="margin-top:0;">
+                    <div class="panel-header"><h3 class="panel-title">Your cases</h3></div>
+                    <div id="caseList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+const $ = id => document.getElementById(id);
+const esc = s => (s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+const T_KEY = 'cybershield_session';
+
+function setHint(el, msg, isErr) { el.textContent = msg; el.style.color = isErr ? '#f87171' : 'var(--text-muted)'; }
+
+async function loadCases() {
+    const token = localStorage.getItem(T_KEY);
+    if (!token) return;
+    try {
+        const r = await fetch('/api/me/cases', { headers: { Authorization: 'Bearer ' + token }});
+        const d = await r.json();
+        if (!d.success) { localStorage.removeItem(T_KEY); showLogin(); return; }
+        $('loginPanel').classList.add('hidden');
+        $('dashPanel').classList.remove('hidden');
+        $('logoutBtn').style.display = '';
+        if (!d.cases.length) {
+            $('caseList').innerHTML = '<p style="color:var(--text-muted);">No cases yet. <a href="/" style="color:var(--red-400);">Report one</a>.</p>';
+            return;
+        }
+        $('caseList').innerHTML = d.cases.map(c => `
+            <div class="history-item" onclick="location.href='/lookup?id=${esc(c.case_id)}'">
+                <div class="history-item-main">
+                    <span class="history-cat">${esc(c.case_id)}</span>
+                    <span class="history-text">${esc(c.primary_category)} · ${esc(c.status)}</span>
+                </div>
+                <div class="history-meta">
+                    <span class="history-conf">${(c.primary_confidence*100).toFixed(0)}%</span>
+                    <span class="history-risk">${esc(c.risk_level || '—')}</span>
+                </div>
+            </div>
+        `).join('');
+    } catch (e) { console.error(e); }
+}
+
+function showLogin() {
+    $('loginPanel').classList.remove('hidden');
+    $('dashPanel').classList.add('hidden');
+    $('logoutBtn').style.display = 'none';
+}
+
+$('reqOtpBtn').addEventListener('click', async () => {
+    const phone = $('loginPhone').value.trim();
+    if (!phone || phone.length < 10) { setHint($('loginHint'), 'Please enter a valid 10-digit phone.', true); return; }
+    $('reqOtpBtn').disabled = true;
+    setHint($('loginHint'), 'Sending OTP…');
+    try {
+        const r = await fetch('/api/otp/request', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ phone }),
+        });
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error);
+        $('step1').classList.add('hidden');
+        $('step2').classList.remove('hidden');
+        if (d.dev_otp) {
+            $('devOtpNote').classList.remove('hidden');
+            $('devOtpNote').textContent = `Dev mode: OTP is ${d.dev_otp}`;
+        }
+        $('loginOtp').focus();
+    } catch (e) {
+        setHint($('loginHint'), e.message || 'Failed', true);
+    } finally { $('reqOtpBtn').disabled = false; }
+});
+
+$('verifyOtpBtn').addEventListener('click', async () => {
+    const phone = $('loginPhone').value.trim();
+    const otp = $('loginOtp').value.trim();
+    if (!otp || otp.length !== 6) { setHint($('otpHint'), 'Enter the 6-digit OTP.', true); return; }
+    $('verifyOtpBtn').disabled = true;
+    try {
+        const r = await fetch('/api/otp/verify', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ phone, otp }),
+        });
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error);
+        localStorage.setItem(T_KEY, d.token);
+        loadCases();
+    } catch (e) {
+        setHint($('otpHint'), e.message || 'Failed', true);
+    } finally { $('verifyOtpBtn').disabled = false; }
+});
+
+$('backStep1Btn').addEventListener('click', () => {
+    $('step2').classList.add('hidden');
+    $('step1').classList.remove('hidden');
+});
+
+$('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem(T_KEY);
+    showLogin();
+});
+
+loadCases();
+    </script>
+</body>
+</html>

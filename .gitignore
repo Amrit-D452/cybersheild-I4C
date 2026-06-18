@@ -1,0 +1,28 @@
+# Secrets — never commit
+.cybershield.key
+.cybershield.salt
+.env
+*.env
+
+# Runtime data
+feedback/
+uploads/
+app.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Local tooling / scratch
+.claude/
+New folder/
+

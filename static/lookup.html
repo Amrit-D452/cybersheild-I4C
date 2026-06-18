@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield — Track your case</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="background:#7f1d1d;color:#fff;text-align:center;padding:8px 16px;font-size:13px;line-height:1.4;">
+      ⚠ <strong>DEMO ONLY</strong> — complaints filed here are NOT routed to police.
+      For real complaints, file at <a href="https://cybercrime.gov.in" style="color:#fff;text-decoration:underline;">cybercrime.gov.in</a> or call <a href="tel:1930" style="color:#fff;text-decoration:underline;"><strong>1930</strong></a>.
+    </div>
+    <div class="bg-grid"></div>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo"><div><h1 class="logo-text">Track your case</h1></div></div>
+            <div class="header-actions"><a class="btn-secondary btn-tiny" href="/">← New complaint</a></div>
+        </div>
+    </header>
+    <main class="main">
+        <section class="section">
+            <div class="container" style="max-width:720px;">
+                <div class="panel">
+                    <div class="panel-header"><h3 class="panel-title">Look up your case</h3></div>
+                    <p class="feedback-intro">Enter the case ID we gave you (looks like <code>CS-20260605-A3F9B12C</code>).</p>
+                    <div style="display:flex;gap:8px;">
+                        <input id="caseInput" class="feedback-textarea" style="font-family:'JetBrains Mono',monospace;text-transform:uppercase;" placeholder="CS-..." />
+                        <button class="btn-primary" id="lookupBtn" style="width:auto;padding:10px 20px;">Look up</button>
+                    </div>
+                    <div id="result" style="margin-top:18px;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+const $ = id => document.getElementById(id);
+const esc = s => (s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+
+async function lookup() {
+    const id = $('caseInput').value.trim().toUpperCase();
+    if (!id) return;
+    $('result').innerHTML = '<p style="color:var(--text-muted)">Looking up…</p>';
+    try {
+        const res = await fetch('/api/case/' + encodeURIComponent(id));
+        const data = await res.json();
+        if (!data.success) { $('result').innerHTML = `<p style="color:#f87171;">${esc(data.error)}</p>`; return; }
+        const c = data.case;
+        const when = new Date(c.created_at + 'Z').toLocaleString();
+        const status = c.status === 'resolved' ? '#22c55e' : c.status === 'rejected' ? '#f87171' : '#f5b400';
+        $('result').innerHTML = `
+            <div class="case-receipt"><div>
+                <span class="case-receipt-label">Case ID</span>
+                <span class="case-receipt-id">${esc(c.case_id)}</span>
+            </div></div>
+            <div class="result-section">
+                <p><strong>Filed:</strong> ${esc(when)}</p>
+                <p><strong>Category:</strong> ${esc(c.primary_category)} (${(c.primary_confidence*100).toFixed(0)}% confidence)</p>
+                <p><strong>Risk:</strong> ${esc(c.risk_level)}</p>
+                <p><strong>Routing:</strong> ${esc([c.location_state, c.location_district, c.location_police_station].filter(Boolean).join(' › ') || 'not specified')}</p>
+                ${c.loss_amount_inr ? `<p><strong>Reported loss:</strong> ₹${Number(c.loss_amount_inr).toLocaleString('en-IN')}</p>` : ''}
+                <p><strong>Needs human review:</strong> ${c.needs_review ? 'yes — flagged for officer' : 'no'}</p>
+                <p><strong>Status:</strong> <span style="color:${status};font-weight:600;">${esc(c.status)}</span></p>
+                <p><strong>Assigned officer:</strong> ${esc(c.assigned_officer || 'not yet assigned')}</p>
+                ${!c.intake_complete ? '<p style="color:#f5b400;"><strong>Action required:</strong> Transaction details pending. Please return to the report page.</p>' : ''}
+            </div>
+            <div class="result-section">
+                <h4 class="result-section-title">Action history</h4>
+                <ol class="actions-list">
+                    ${(c.actions || []).map(a => `<li><strong>${esc(new Date(a.ts + 'Z').toLocaleString())}</strong> — ${esc(a.public_note || a.action)} <small style="color:var(--text-faint);">by ${esc(a.actor || 'system')}</small></li>`).join('') || '<li>No actions yet.</li>'}
+                </ol>
+            </div>
+            <div class="result-section">
+                <h4 class="result-section-title">Your complaint (redacted)</h4>
+                <div class="feedback-result">${esc(c.redacted_text)}</div>
+            </div>
+            <div id="awarenessForCase"></div>
+        `;
+        loadCategoryAwareness(c.primary_category);
+    } catch (e) {
+        $('result').innerHTML = '<p style="color:#f87171;">Could not reach the server.</p>';
+    }
+}
+
+async function loadCategoryAwareness(category) {
+    const slot = $('awarenessForCase');
+    if (!slot || !category) return;
+    try {
+        const r = await fetch('/api/awareness');
+        const d = await r.json();
+        if (!d.success) return;
+        const cat = (d.content.categories || []).find(c => c.category === category);
+        if (!cat) return;
+        const ul = arr => arr.map(x => `<li>${esc(x)}</li>`).join('');
+        slot.innerHTML = `
+            <div class="result-section" style="margin-top:18px;">
+                <h4 class="result-section-title">${esc(cat.icon)} What actually happened — and how to be safer next time</h4>
+                <p class="section-hint">This is the playbook attackers used on you. Read it once and your gut will catch the next attempt automatically.</p>
+                <div class="aw-card-body" style="padding:0;">
+                    <div class="aw-section aw-what">
+                        <h5>What this category is</h5>
+                        <p>${esc(cat.what_is_it)}</p>
+                    </div>
+                    <div class="aw-section aw-playbook">
+                        <h5>How they did it</h5>
+                        <ul>${ul(cat.attacker_playbook)}</ul>
+                    </div>
+                    <div class="aw-section aw-flags">
+                        <h5>Red flags to watch for next time</h5>
+                        <ul>${ul(cat.red_flags)}</ul>
+                    </div>
+                    <div class="aw-section aw-protect">
+                        <h5>How to protect yourself</h5>
+                        <ul>${ul(cat.protect_yourself)}</ul>
+                    </div>
+                </div>
+                <p style="margin-top:14px;font-size:13px;color:var(--text-muted);">
+                    Want the full handbook (all 18 categories + attacker psychology)? <a href="/awareness" style="color:var(--red-400);font-weight:600;">Open Cyber Awareness →</a>
+                </p>
+            </div>
+        `;
+    } catch (e) { console.error('awareness load failed:', e); }
+}
+$('lookupBtn').addEventListener('click', lookup);
+$('caseInput').addEventListener('keypress', e => { if (e.key === 'Enter') lookup(); });
+const params = new URLSearchParams(window.location.search);
+if (params.get('id')) { $('caseInput').value = params.get('id'); lookup(); }
+    </script>
+</body>
+</html>

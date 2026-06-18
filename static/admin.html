@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="background:#7f1d1d;color:#fff;text-align:center;padding:8px 16px;font-size:13px;line-height:1.4;">
+      ⚠ <strong>DEMO ONLY</strong> — complaints filed here are NOT routed to police.
+      For real complaints, file at <a href="https://cybercrime.gov.in" style="color:#fff;text-decoration:underline;">cybercrime.gov.in</a> or call <a href="tel:1930" style="color:#fff;text-decoration:underline;"><strong>1930</strong></a>.
+    </div>
+    <div class="bg-grid"></div>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo"><div><h1 class="logo-text">CyberShield Admin</h1></div></div>
+            <div class="header-actions">
+                <a class="btn-secondary btn-tiny" href="/">← Back to Triage</a>
+            </div>
+        </div>
+    </header>
+    <main class="main">
+        <section class="section">
+            <div class="container">
+                <div class="stats-grid" id="metricsGrid">
+                    <div class="stat-card"><span class="stat-big" id="mTotal">—</span><span class="stat-label">Total cases</span></div>
+                    <div class="stat-card"><span class="stat-big" id="mReview">—</span><span class="stat-label">Needs review</span></div>
+                    <div class="stat-card"><span class="stat-big" id="mFeedback">—</span><span class="stat-label">Feedback received</span></div>
+                    <div class="stat-card"><span class="stat-big" id="mRating">—</span><span class="stat-label">Avg rating</span></div>
+                    <div class="stat-card"><span class="stat-big" id="mQueue">—</span><span class="stat-label">Training queue</span></div>
+                    <div class="stat-card">
+                        <button class="btn-primary btn-tiny" id="retrainBtn" style="padding:8px 12px;font-size:13px;">Retrain model</button>
+                        <span class="stat-label" style="margin-top:8px;">Active learning</span>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top:24px;">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Recent cases</h3>
+                        <div class="header-actions">
+                            <select id="filterStatus" class="lang-select" style="max-width:160px;">
+                                <option value="">All statuses</option>
+                                <option value="new">New</option>
+                                <option value="in_review">In review</option>
+                                <option value="assigned">Assigned</option>
+                                <option value="resolved">Resolved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="comparison-table">
+                            <thead><tr>
+                                <th>Case ID</th><th>When</th><th>Category</th><th>Conf</th>
+                                <th>Risk</th><th>Review?</th><th>Status</th><th></th>
+                            </tr></thead>
+                            <tbody id="casesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel hidden" id="caseDetailPanel" style="margin-top:24px;">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Case detail — <span id="cdId"></span></h3>
+                        <button class="btn-secondary btn-tiny" id="cdClose">Close</button>
+                    </div>
+                    <div id="cdBody"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+const API = '/api/admin';
+const $ = id => document.getElementById(id);
+const esc = s => (s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+
+async function api(path, opts={}) {
+    const res = await fetch(API + path, opts);
+    if (res.status === 401) { alert('Auth required. Refresh and enter admin credentials.'); throw new Error('auth'); }
+    return res.json();
+}
+
+async function loadMetrics() {
+    const r = await api('/metrics'); if (!r.success) return;
+    const m = r.metrics;
+    $('mTotal').textContent = m.total_cases;
+    $('mReview').textContent = m.needs_review;
+    $('mFeedback').textContent = m.feedback_total;
+    $('mRating').textContent = m.avg_rating || '—';
+    $('mQueue').textContent = m.training_queue_pending;
+}
+
+async function loadCases() {
+    const status = $('filterStatus').value;
+    const q = status ? '?status=' + encodeURIComponent(status) : '';
+    const r = await api('/cases' + q); if (!r.success) return;
+    const body = $('casesBody');
+    body.innerHTML = '';
+    r.cases.forEach(c => {
+        const tr = document.createElement('tr');
+        const when = new Date(c.created_at + 'Z').toLocaleString(undefined, {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+        tr.innerHTML = `
+            <td><a href="#" data-id="${esc(c.case_id)}" class="case-link">${esc(c.case_id)}</a></td>
+            <td>${esc(when)}</td>
+            <td>${esc(c.primary_category || '—')}</td>
+            <td>${c.primary_confidence ? (c.primary_confidence*100).toFixed(0)+'%' : '—'}</td>
+            <td>${esc(c.risk_level || '—')}</td>
+            <td>${c.needs_review ? '<span style="color:#f5b400">yes</span>' : 'no'}</td>
+            <td>${esc(c.status)}</td>
+            <td></td>
+        `;
+        tr.querySelector('.case-link').addEventListener('click', e => { e.preventDefault(); openCase(c.case_id); });
+        body.appendChild(tr);
+    });
+}
+
+async function openCase(id) {
+    const r = await api('/case/' + encodeURIComponent(id)); if (!r.success) return;
+    const c = r.case;
+    $('cdId').textContent = c.case_id;
+    const allCats = (c.all_categories || []).map(x => `<li>${esc(x.category)} — ${(x.confidence*100).toFixed(1)}%</li>`).join('');
+    const pii = c.pii_counts ? Object.entries(c.pii_counts).map(([k,v]) => `${k}: ${v}`).join(', ') : 'none';
+    $('cdBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+                <p><strong>Created:</strong> ${esc(c.created_at)}</p>
+                <p><strong>Language:</strong> ${esc(c.language)}</p>
+                <p><strong>Risk:</strong> ${esc(c.risk_level)} (${c.risk_score})</p>
+                <p><strong>Needs review:</strong> ${c.needs_review ? 'yes' : 'no'}</p>
+                <p><strong>Incident time:</strong> ${esc(c.incident_time || 'not provided')}</p>
+                <p><strong>Hours since incident:</strong> ${c.hours_since_incident == null ? '—' : c.hours_since_incident.toFixed(1)}</p>
+                <p><strong>PII redacted:</strong> ${esc(pii)}</p>
+                <p><strong>Status:</strong>
+                    <select id="cdStatus" class="lang-select">
+                        ${['new','in_review','assigned','resolved','rejected'].map(s => `<option ${s===c.status?'selected':''} value="${s}">${s}</option>`).join('')}
+                    </select>
+                    <input id="cdOfficer" class="lang-select" style="margin-left:8px;max-width:200px;" placeholder="Officer name" value="${esc(c.assigned_officer||'')}">
+                    <button class="btn-secondary btn-tiny" id="cdSave" style="margin-left:8px;">Save</button>
+                </p>
+            </div>
+            <div>
+                <h4 style="color:var(--red-300);margin-bottom:8px;">All scored categories</h4>
+                <ol style="padding-left:18px;color:var(--text-secondary);">${allCats}</ol>
+            </div>
+        </div>
+        <h4 style="color:var(--red-300);margin-top:18px;margin-bottom:8px;">Redacted complaint (safe to share)</h4>
+        <div class="feedback-result">${esc(c.redacted_text)}</div>
+        <h4 style="color:var(--red-300);margin-top:18px;margin-bottom:8px;">Original (decrypted on-demand — audited)</h4>
+        <div class="feedback-result" style="border-color:rgba(245,180,0,0.4);">${esc(c.original_text || '(not available)')}</div>
+    `;
+    $('cdSave').addEventListener('click', async () => {
+        const status = $('cdStatus').value;
+        const officer = $('cdOfficer').value.trim();
+        const r2 = await api('/case/' + encodeURIComponent(id) + '/status', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({status, assigned_officer: officer || null}),
+        });
+        if (r2.success) { alert('Updated'); loadCases(); }
+    });
+    $('caseDetailPanel').classList.remove('hidden');
+    $('caseDetailPanel').scrollIntoView({behavior:'smooth'});
+}
+
+$('cdClose').addEventListener('click', () => $('caseDetailPanel').classList.add('hidden'));
+$('filterStatus').addEventListener('change', loadCases);
+$('retrainBtn').addEventListener('click', async () => {
+    if (!confirm('Trigger retraining from feedback queue?')) return;
+    const r = await api('/retrain', {method:'POST'});
+    alert(r.success ? `Retraining started (PID ${r.pid}, queued ${r.queue_exported}).` : 'Failed.');
+});
+
+loadMetrics();
+loadCases();
+    </script>
+</body>
+</html>
